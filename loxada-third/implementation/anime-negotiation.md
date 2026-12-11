@@ -1,0 +1,25 @@
+# Anime V3 — structured preliminary supplier negotiation
+2026-12-12 | Anime-only parallel track | main and Singapore V3 database
+
+## Documentation-first traceability
+Read current navigation, diary, map, documentation-first gate (parallel owner supplement), finalized BPO/policies/decisions, applicable CBP/DBP D11/D12, M04, E09/E11/L06/I04, shared/Anime SRS, CMD09/CMD10, UX03/RUX07–09, G05/G22 and integration sequence. Inspected previous inquiry migration, request route and server action. Prior behavior: direct scoped inquiry only; missing quote lines, versions, decisions, contextual correspondence and action projection. FR-13 binding and FR-AN04 delivery remained absent. Parallel authorization does not waive acceptance.
+
+| Reference | Increment | Verdict |
+|---|---|---|
+| FR-12, CMD09, M04, E11, L06, G05/G22 | Append-only negotiation events at inquiry/event grain, structured exact episode-version lines in immutable quotation payload, explicit validity, proposal/counter/revise, agree/decline/withdraw, messages and current state projection. Selected subset via new exact revised quotation, not ambiguous partial acceptance. | Implemented for direct preliminary negotiations; reusable offering optional, browser/true concurrency and durable draft recovery unverified. |
+| FR-AN02, P05 | Claimed holder/evidence, episode/version, PH, rights dates (exclusive end), proposed distribution/preview/restrictions, delivery and assets/tracks. | Partial: claims are NOT verified legal rights; no binding license. |
+| FR-AN04, P06 | Contractor receives scoped request and quotes exact completed episode and assets/due date; fixed fee allocated per episode or per accepted episode, exact integer PHP minor amounts, entered payment conditions. | Partial: no authorized production order or actual delivery/compensation. No invented terms/rates. |
+| I04, FR-13, CMD10, P10 | Expected-state check under inquiry row lock, exact opposing party agreement, no stale/expired acceptance, retry identity, preserved prior proposal. | Preliminary safeguards implemented. Binding authority/rights and budget not implemented; no payable/rights/commitment side effects. |
+| D11/D12, UX03 | Contextual Requests detail, actionable list, revision prefill, editable structured line fields, preceding comparison and history, controlled form state and retry key. | Source implementation; genuine browser role, accessibility and recovery testing pending. No external notifications claimed. |
+
+Technical choices: one preliminary negotiation thread per inquiry; version/event numbers share a monotonic sequence (messages do not alter commercial state); exact selected subset sent as a replacement proposal; 1–200 lines, 12-digit minor-unit per-line bound, 1MB form guard are technical implementation limits, not approved commercial policy. Fixed-fee allocation entered by parties. Contract-level advance/credit/usage/adjustment, verified evidence uploads and complete selected scope binding are later work; textual payment conditions do not create a payable. No internal production management, no supplier catalog prerequisite. Preliminary agreement expires with its source quote; changes create a new proposal.
+
+## Observed implementation and evidence
+- Migrations `20261211234500_anime_negotiation.sql` (7763fe0), `20261211235500_anime_negotiation_queue.sql` (f28ed68) both applied to animev3DB only. Private RLS table, revoked direct access, scoped authenticated RPCs.
+- `database/tests/anime_negotiation.sql` final ca504d4: actual rollback suite passed (both supplier roles, multiple exact episode lines and total, replay/changed key, stale state, self-agreement, exact opposite-party revision consent, discussion independent of state, withdraw/requote/decline, fractional minor units and duplicate episode denial, action queue and expired preliminary state, cross-supplier/subscriber/anonymous/direct table denial). Original supply inquiry rollback suite also passed after both migrations. Expiry read test ages a rollback-only fixture; no persistent history altered.
+- Post-test query: zero inquiries and negotiation events, RLS true, authenticated direct read false, anon mutation/read false. No actual spending, rights or commitments.
+- Vercel production main business UI 0a15adc READY; final test commit ca504d4 READY. Latest comparison UI 3ea3a53 BUILDING at observation. Genuine authenticated browser acceptance, actual concurrent requests and latest comparison build pending. No separate migration or runtime changes in HQ/other departments.
+- Supabase RLS reference checked; changelog markdown inaccessible. No new dependencies or additional spend.
+
+## Next
+Document-first CMD10/FR-13: explicit source quote and line scope, verified actual rights/evidence, party eligibility, exact HQ authority/hold and terminal reconciliation without modifying other agent's shared contracts. Recheck quote validity, state, accepted counterpart, compensation triggers, money conservation. Then transactional media supply/inspection/correction/release, subscription, playback and BI/ETL. No historical population until acceptance.
