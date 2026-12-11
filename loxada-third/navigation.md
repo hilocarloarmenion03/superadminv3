@@ -141,3 +141,6 @@ This session: Merchandise first, then HQ. Anime separate session; MangaLightNove
 
 ## Current checkpoint — owner-authorized parallel Anime track
 Owner authorizes Anime implementation in parallel with Merchandise, superseding the Anime hold in earlier checkpoints. See [diary](diary.md#2026-12-12--owner-authorized-parallel-anime-implementation). Keep Merchandise acceptance and all IX07 acceptance requirements; no change to MangaLightNovel authorization. Follow [documentation-first gate](implementation/documentation-first.md), use Anime main and its isolated database, coordinate shared HQ changes, and avoid unapproved prices/rights/financial activity.
+
+## Current Merchandise checkpoint — supplier quarantine reinspection
+See [reinspection checkpoint](implementation/supplier-quarantine-reinspection.md). Corrected supplier custody acceptance implemented; continue verified customer/recovered custody and count provenance, authorized contract changes, buyer/fulfillment/after-sales, BI and genuine acceptance. This session remains Merchandise-first; separate Anime/MangaLightNovel owners unaffected.
