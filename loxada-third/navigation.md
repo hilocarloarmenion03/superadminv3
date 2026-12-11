@@ -137,3 +137,7 @@ Read [documentation-first gate](implementation/documentation-first.md) and [adva
 
 ## Current Merchandise checkpoint — parallel ownership and mixed inspection
 This session: Merchandise first, then HQ. Anime separate session; MangaLightNovel may be separate. See [mixed inspection checkpoint](implementation/mixed-supplier-inspection.md). Previous hold is not a prohibition on separate owners implementing their own department; acceptance gates unchanged. Coordinate shared interfaces; use current main and preserve peer namespaces. Finish remaining Merchandise requirements and acceptance before independent HQ work.
+
+
+## Current checkpoint — owner-authorized parallel Anime track
+Owner authorizes Anime implementation in parallel with Merchandise, superseding the Anime hold in earlier checkpoints. See [diary](diary.md#2026-12-12--owner-authorized-parallel-anime-implementation). Keep Merchandise acceptance and all IX07 acceptance requirements; no change to MangaLightNovel authorization. Follow [documentation-first gate](implementation/documentation-first.md), use Anime main and its isolated database, coordinate shared HQ changes, and avoid unapproved prices/rights/financial activity.
