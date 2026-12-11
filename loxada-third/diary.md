@@ -216,3 +216,6 @@ All four V3 projects use main → production for future updates; use stable prod
 
 ## 2026-12-12 — P06 advance and balance alignment
 - Seven tracked migrations, accepted-unit advance/balance, exact HQ authority and source/DW conservation, own supplier reports, seven distinct rollback regression suites passed. HQ credit scope foundation only. See [checkpoint](implementation/supplier-compensation-advance.md). Fixed-fee, credit execution, advance recovery and remaining business/BI/acceptance gates open.
+
+## 2026-12-12 — Targeted supplier concerns, quarantine and HQ health alignment
+- Three migrations and contextual workspaces as detailed in [checkpoint](implementation/targeted-alignment-custody-health.md). Dispute evidence/acknowledgement separate from money; physical quarantine removal separate from eligible stock; real technical observations distinct from critical-journey coverage. HQ production ecbe7a7 READY, Merchandise 7ccb2c3 READY, 9941f31 BUILDING at observation. ACL and empty-state metadata verified, extended regression blocked; no authenticated browser acceptance. P06, P08 and HQ core duties only partially aligned. IX02–IX06 remain open, other departments on hold.
