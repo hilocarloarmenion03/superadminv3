@@ -156,3 +156,7 @@ Implemented private role-scoped invitation/admission, hash-only codes, expiry/re
 
 ## 2026-12-12 — Merchandise–HQ acceptance corrections
 - Seven tracked migrations (five Merchandise, two HQ): signed reviewer revocation/acknowledgement, delivered and returned acquisition cost evidence, paid-dispatch hold, domain-to-outbox integrity gate. Both production business builds Ready; rollback tests and remaining gaps documented in [acceptance corrections checkpoint](implementation/merchandise-acceptance-corrections.md). One active Admin, zero operational fixtures, no live signed/browser acceptance. Continue IX02–IX06.
+
+
+## 2026-12-12 — Merchandise paid cancellation, management margin, supplier performance and recovery
+- Nine tracked migrations: paid cancellation/shipping refund, line receipt discrepancy hold, separate recognized sales adjustments and sealed margin, supplier performance and bounded local recovery with active five-minute cron. See [checkpoint](implementation/merchandise-cancellation-margin-recovery.md). Rollback regressions passed; scheduled empty run observed. Positive authenticated circulation and second Administrator still blocked; permanent partial fulfillment and full BI/recovery acceptance remain open. No expansion to MangaLightNovel.
