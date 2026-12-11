@@ -190,3 +190,5 @@ All four V3 projects use main → production for future updates; use stable prod
 
 - Production Headquarters email/password sign-in succeeded. The authenticated account page showed Elena Navarro, Executive, with Procurement authority, Financial remedies, Merchandise analytics and System connections. No budget, grant or reviewer qualification was issued during this sign-in check.
 - Next: enroll the second separately controlled Merchandise Administrator through supported Auth and owner bootstrap, verify their production sign-in, then use the Executive session to qualify the reviewer and verify the signed acknowledgement on Merchandise.
+
+- Executive follow-up: the authenticated production Financial remedies screen rendered the reviewer delegation control, zero qualified reviewers and zero assessed refund requests. Staff enrollment is waiting for the approved separately controlled identity. Executive qualification requires actual qualification evidence, scope and expiry after verified enrollment. No staff role or delegation was assigned.
