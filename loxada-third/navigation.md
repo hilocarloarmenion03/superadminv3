@@ -84,3 +84,7 @@ New [Anime repository](https://github.com/hebratech01/animev3) main cleaned (da3
 
 ## Actual implementation checkpoint 03
 [Enrollment and authentication lifecycle](implementation/checkpoint-03.md): nine applied V3 migrations, 15 distinct SQL suite/system checks, 14 role regression checks, deployed enrollment/recovery routes and anonymous access denial. [Authorized staff bootstrap](implementation/bootstrap-auth.md) required for real account sessions; email/redirect configuration and positive login tests remain open. No persistent records or legacy changes.
+
+## Initial account and classroom access QA
+
+[Checkpoint 03 follow-up](implementation/checkpoint-03.md#classroom-access-and-initial-account-qa-follow-up) records all-deployment Vercel Authentication across the four V3 apps and the outstanding direct Supabase Auth boundary. Initial accounts and genuine session QA are pending.
