@@ -122,3 +122,6 @@ Read [documentation-first gate](implementation/documentation-first.md), [P06 adv
 
 ## Current checkpoint — supplier negotiation and completion
 Read [documentation-first gate](implementation/documentation-first.md) and [supplier negotiation/completion checkpoint](implementation/supplier-negotiation-completion.md). Pre-binding quotation revision lineage and separate supply/financial reconciliation implemented with two structural rollback suites passed. Complete remaining P06 fixed fee, credit and recovery, physical exceptions, HQ core duties, DW/BI and genuine IX02–IX06 acceptance; no other-department expansion.
+
+## Current checkpoint — normal supplier completion evidence
+Read [documentation-first gate](implementation/documentation-first.md) and [supplier completion record](implementation/supplier-completion-record.md). Normal accepted-unit supply/settlement completion record is evidence-versioned and superseded when later concerns arise; structural regression passed. Finish P06 remaining compensation methods, physical exceptions, HQ responsibilities, DW/OLAP and genuine IX02–IX06 acceptance; hold other departments.
