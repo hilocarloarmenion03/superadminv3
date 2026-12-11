@@ -49,3 +49,6 @@ Owner prioritizes finishing Merchandise before independent HQ work; necessary HQ
 
 ## 2026-12-12 — Parallel department implementation ownership
 Owner directs this session to finish Merchandise then Headquarters; Anime belongs to another session, MangaLightNovel may be assigned to another. Supersedes earlier sequential hold as applied to other sessions, not acceptance/security requirements. This session avoids changes in Anime/MangaLightNovel; no inferred completion or ownership of their work. Coordinate shared HQ contract changes and preserve existing peer scope. Merchandise-local mixed inspection implements actual accepted/quarantined/returned quantities; no new commercial policy. [Checkpoint](implementation/mixed-supplier-inspection.md).
+
+## 2026-12-12 — Bounded positive stock count correction
+P08/FR-PH03: verified recovered units can reconcile a current surplus only against a specific prior reconciled count loss of the same SKU and exact remaining original quantity/cost; administrator records actual condition and provenance, preserving original loss. No arbitrary stock gain or financial adjustment; surplus without sufficient single-source evidence remains held. [Checkpoint](implementation/count-loss-recovery.md).

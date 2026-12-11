@@ -147,3 +147,6 @@ See [reinspection checkpoint](implementation/supplier-quarantine-reinspection.md
 
 ## Current Merchandise checkpoint — customer custody reinspection
 See [customer custody checkpoint](implementation/customer-custody-reinspection.md). Verified original-cost return/recovered delivery restock implemented; rollback suites and production build passed. Next positive count provenance, authorized agreement changes, remaining buyer/fulfillment/after-sales/BI and genuine acceptance. This session remains Merchandise first then HQ.
+
+## Current Merchandise checkpoint — verified count loss recovery
+See [count recovery checkpoint](implementation/count-loss-recovery.md). Same-SKU prior loss recovery at original cost and distinct warehouse facts implemented; production ready, rollback tests passed. Next authorized supplier amendments/termination, remaining buyer/fulfillment/after-sales/BI and genuine acceptance. Merchandise first, HQ dependencies only; coordinate peer owners.
