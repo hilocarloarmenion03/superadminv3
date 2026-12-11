@@ -185,3 +185,8 @@ All four V3 projects use main → production for future updates; use stable prod
 - Signed in through the official Merchandise production website and verified the account header for Paolo Villanueva, Department Administrator, and the empty Work Queue. The Headquarters Executive sign-in request was declined. No Executive session or reviewer qualification was established.
 - Through the authenticated Checkout settings page, enabled classroom buyer payments and simulated supplier settlements, set a 30-minute reservation and 15-minute quote validity, and saved a serviceable postal code 4027 with a simulated PHP 50.00 fee. The settings showed success and the rate appeared in the delivery-area list. A separate read-only production SQL query verified both flags true, both durations, the enabled rate of 5,000 minor units, and zero orders. No money moved.
 - Continue with the second separately controlled Merchandise Administrator and genuine Headquarters Executive qualification. Establish the remaining role sessions and run the nonempty commercial chain before claiming acceptance.
+
+### Headquarters Executive sign-in retry
+
+- Production Headquarters email/password sign-in succeeded. The authenticated account page showed Elena Navarro, Executive, with Procurement authority, Financial remedies, Merchandise analytics and System connections. No budget, grant or reviewer qualification was issued during this sign-in check.
+- Next: enroll the second separately controlled Merchandise Administrator through supported Auth and owner bootstrap, verify their production sign-in, then use the Executive session to qualify the reviewer and verify the signed acknowledgement on Merchandise.
