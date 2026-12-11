@@ -1,0 +1,33 @@
+begin;
+do $$
+declare a uuid;ta uuid;b uuid:=gen_random_uuid();sp uuid:=gen_random_uuid();sup uuid:=gen_random_uuid();sku uuid:=gen_random_uuid();scope text:=repeat('a',64);stamp timestamptz:=clock_timestamp();q jsonb;r jsonb;i uuid;i2 uuid;i3 uuid;i4 uuid;i5 uuid;k uuid;h uuid;denied boolean:=false;
+begin
+ select id into strict a from loxada_hq.account where active and role='executive';
+ select id into strict ta from loxada_hq.account where active and role='technical_administrator';
+ insert into loxada_hq.budget(id,department,label,currency,limit_minor,approved_by,valid_from,valid_to) values(b,'merchandise','Rollback standing authority fixture','PHP',20000,a,stamp-interval '1 day',stamp+interval '2 days');
+ q:=jsonb_build_object('intent_id',gen_random_uuid(),'version',1,'supplier_id',sup,'sku_id',sku,'quantity','2','unit_cost_minor','5000','currency','PHP','evidence_hash',repeat('b',64),'routine_scope_hash',scope,'quote_valid_until',stamp+interval '1 day');
+ r:=loxada_link.receive_intent('merch-v3-classroom',q);i:=(r->>'hq_intent_id')::uuid;
+ if exists(select 1 from loxada_hq.authority_hold where intent_id=i) then raise exception 'unapproved intent granted';end if;
+ begin perform loxada_hq.manage_standing_procurement(ta,'approve_standing',jsonb_build_object());exception when insufficient_privilege then denied:=true;end;
+ if not denied then raise exception 'technical admin allowed';end if;
+ k:=loxada_hq.manage_standing_procurement(a,'approve_standing',jsonb_build_object('key',sp,'budget_id',b,'id',i,'version',1,'evidence_hash',repeat('b',64),'evidence','Rollback fixture reviewed scope','expires_at',stamp+interval '1 day'));
+ if k<>sp or not exists(select 1 from loxada_hq.authority_hold where intent_id=i and standing_policy_id=sp and amount_minor=10000) then raise exception 'first standing hold missing';end if;
+ q:=q||jsonb_build_object('intent_id',gen_random_uuid(),'evidence_hash',repeat('c',64));
+ r:=loxada_link.receive_intent('merch-v3-classroom',q);i2:=(r->>'hq_intent_id')::uuid;
+ select id into strict h from loxada_hq.authority_hold where intent_id=i2 and standing_policy_id=sp and amount_minor=10000;
+ perform loxada_link.receive_intent('merch-v3-classroom',q);
+ if (select count(*) from loxada_hq.authority_hold where intent_id=i2)<>1 or (select count(*) from loxada_link.job where operation='authority.grant' and payload->>'hold_id'=h::text)<>1 then raise exception 'replay duplicated hold or grant';end if;
+ q:=q||jsonb_build_object('intent_id',gen_random_uuid());
+ i3:=(loxada_link.receive_intent('merch-v3-classroom',q)->>'hq_intent_id')::uuid;
+ if exists(select 1 from loxada_hq.authority_hold where intent_id=i3) then raise exception 'cumulative budget exceeded';end if;
+ q:=q||jsonb_build_object('intent_id',gen_random_uuid(),'routine_scope_hash',repeat('d',64));
+ i4:=(loxada_link.receive_intent('merch-v3-classroom',q)->>'hq_intent_id')::uuid;
+ if exists(select 1 from loxada_hq.authority_hold where intent_id=i4) then raise exception 'changed scope granted';end if;
+ perform loxada_hq.manage_standing_procurement(a,'revoke_standing',jsonb_build_object('id',sp,'evidence','Rollback fixture revocation'));
+ q:=q||jsonb_build_object('intent_id',gen_random_uuid(),'routine_scope_hash',scope);
+ i5:=(loxada_link.receive_intent('merch-v3-classroom',q)->>'hq_intent_id')::uuid;
+ if exists(select 1 from loxada_hq.authority_hold where intent_id=i5) or not exists(select 1 from loxada_hq.authority_hold where id=h and state='reserved') then raise exception 'revocation broke pending grant or issued new';end if;
+ if (select count(*) from loxada_hq.authority_hold where budget_id=b)<>2 then raise exception 'unexpected exposure';end if;
+end$$;
+select 'passed: standing exact scope, repeat reservation, role denial, replay, aggregate cap, changed scope and revocation' result;
+rollback;
