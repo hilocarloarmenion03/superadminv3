@@ -148,3 +148,7 @@ Implemented private role-scoped invitation/admission, hash-only codes, expiry/re
 
 ## 2026-12-11 — Reconciliation, product rights/media, line-level returns
 - Seven tracked migrations across Merchandise and HQ: exact acknowledged batch reconciliation, reviewed rights gate and revocation, private media storage and gallery, line-specific physical return and capped refund proposal. All cited rollback regressions passed; both production business builds Ready. No real transfer, final data or legacy changes. See [continuation checkpoint](implementation/merchandise-rights-remedies-reconciliation.md) for scope, verified results, decisions and remaining gates.
+
+
+## 2026-12-12 — Merchandise financial remedies, cost and reconciled analytics
+- 19 tracked migrations (11 Merchandise, 8 HQ); reviewer delegation and independent refund assessment, exact HQ authority and classroom refund lifecycle, returned-stock disposition and moving weighted-average cost, negative refund/return warehouse facts, exact period revisions and initial four analytical paths. See [finance, cost and analytics checkpoint](implementation/merchandise-finance-cost-analytics.md). Rollback tests passed for the listed paths; one multi-line regression blocked, no actual authenticated HTTPS/browser acceptance, real payment or final data population. Continue IX02–IX06 before MangaLightNovel.
