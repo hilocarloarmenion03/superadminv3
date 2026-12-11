@@ -60,6 +60,11 @@ export function validateEvent(event, expected) {
       shape(p,["amount_minor","charge_key","currency","obligation_id","order_id","provider_effect_key"]);
       if(![p.charge_key,p.obligation_id,p.order_id,p.provider_effect_key].every(id)||!positive(p.amount_minor)||p.currency!=="PHP")fail("invalid shipping refund");
       break;
+    case "sale.adjustment.recorded":
+      if(event.entity_type!=="sale_adjustment"||event.entity_id!==p.refund_key)fail("entity mismatch");
+      shape(p,["currency","refund_key","fulfillment_line_id","reduction_minor"]);
+      if(![p.refund_key,p.fulfillment_line_id].every(id)||!minor(p.reduction_minor)||BigInt(p.reduction_minor)<0n||p.currency!=="PHP")fail("invalid recognition adjustment");
+      break;
     default: fail("unsupported event");
   }
   return true;
