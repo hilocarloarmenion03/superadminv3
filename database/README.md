@@ -1,2 +1,6 @@
 # Headquarters V3 database implementation
 Private initial warehouse, source registry, inbox, four dimensions and three facts. The initial owner-only staging and transformation functions support accepted single-SKU orders, delivered whole lines and sandbox charges. No signed HTTP, runtime grants, durable source worker/ack, quarantine, allocations/refunds, stock facts, complete SCD, report publication or role BI yet. Exact raw bytes/signature verification must precede staging. A source-generated rollback fixture can be used to prove database ETL; not deployed integration. No legacy data. Apply only to new superadminv3DB.
+
+## Applied migration and verification
+Remote migration 20261211071138_warehouse_core_private was applied to superadminv3DB, then verified. This file is the exact applied SQL. Reproduce with Supabase migration history; do not apply twice. Owner-only rollback ETL test passed with three source-generated Merchandise events: one accepted line, one fulfilled sale, one cash event; ₱250 sales and ₱300 cash. All nine tables RLS enabled, no schema usage or routine grants to browser/service roles. Direct controlled database-tool transfer only, not authenticated network integration. 
+Migration: [supabase/migrations/20261211071138_warehouse_core_private.sql](../supabase/migrations/20261211071138_warehouse_core_private.sql).
