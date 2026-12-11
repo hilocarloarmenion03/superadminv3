@@ -113,3 +113,8 @@ Applied account access migrations to four V3 DBs, 14 role-value SQL isolation te
 
 ## 2026-12-11 — Account enrollment and lifecycle checkpoint 03
 Implemented private role-scoped invitation/admission, hash-only codes, expiry/reissue/revoke/decline, verified recipient and current session checks, audit, restricted/restored access and staff departure. Nine applied migrations, eight new private tables, 15 distinct rollback SQL suite/system checks passed including all 14 roles. Four apps deployed enrollment/recovery and authorized manager interfaces, HTTP ready and anonymous redirects verified. Zero persistent Auth/accounts/invites/audit rows; no real email or login test, no old code/data or paid resources. Closed classroom admission required for now; public self-registration, provider URL/mail settings, positive Auth-session checks and complete lifecycle gates remain open. See checkpoint-03 and bootstrap-auth.
+
+## 2026-12-11 — Classroom deployment protection and initial-account QA
+
+- Applied Vercel Authentication to all deployment URLs for the four V3 projects. Verified anonymous denial at 16 URLs and authenticated readiness on all four production apps.
+- Verified the hosted Auth settings endpoints remain reachable directly with enabled publishable keys. Read-only counts found zero Auth users and invitations across the four V3 databases. Predictable credential provisioning and eight-character policy activation remain blocked on a verified Auth-side classroom boundary. Genuine sign-in, role, session and lifecycle QA and isolated mail verification remain open. See [checkpoint 03](implementation/checkpoint-03.md#classroom-access-and-initial-account-qa-follow-up).
