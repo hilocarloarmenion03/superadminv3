@@ -1,0 +1,13 @@
+# Mandatory documentation-first implementation gate
+
+Owner directive, 2026-12-12. Applies to every Loxada V3 system, all agents and every implementation task, including fixes, tests, data, schema, UI, integrations and deployment.
+
+Before changing anything:
+1. Open the current main [documentation map](documentation-map.md), [navigation](navigation.md), [diary](diary.md), [finalized logical BPO](finalization/README.md), [policies](finalization/policies.md), and [decisions](decisions.md). Read the applicable CBP/DBP/BPO, requirements, domain invariants, architecture and acceptance sources in full for the affected process; use the authoritative source, not a summary, filename, historical checkpoint or inferred requirement. Identify superseding owner decisions.
+2. Map the affected business outcome, normal path, exceptions, actor/authority, evidence, data grain and acceptance cases to exact policy/FR/command/invariant references. Compare existing frontend, backend, schema, data and runtime behavior to those requirements BEFORE designing changes.
+3. Record a traceability gap analysis: compliant, partial, missing, contradicted or unverified. Separate documented requirements from optional proposals and observed implementation. Do not turn optional or exceptional behavior into mandatory routine processing. Do not invent commercial thresholds, contractual terms, approvals, evidence, or roles.
+4. Implement only justified changes consistent with governing documents and explicitly authorized scope. Resolve normative conflicts by reading higher-authority sources; obtain an owner decision where required rather than silently changing policy. Record material decisions in the decision register, update affected traceability, and verify all dependent layers.
+5. Test normal and exceptional paths, denial, concurrency/replay, evidence conservation and affected roles as required. Distinguish real browser/provider/integration observations from rollback SQL tests, build readiness and merely implemented code. Document actual results and unresolved blockers in diary.
+6. Use main and stable production domains per owner direction. Maintain application authentication and authorization, RLS, scoped classroom financial operations, no additional spend. No bulk history before acceptance. Do not expand to MangaLightNovel until Merchandise–HQ acceptance passes.
+
+This gate is mandatory, not optional planning advice. It does not replace controlling business policies, require rereading unrelated scenario libraries for every small fix, or authorize implementation merely because an audit identified a gap.

@@ -192,3 +192,7 @@ All four V3 projects use main → production for future updates; use stable prod
 - Next: enroll the second separately controlled Merchandise Administrator through supported Auth and owner bootstrap, verify their production sign-in, then use the Executive session to qualify the reviewer and verify the signed acknowledgement on Merchandise.
 
 - Executive follow-up: the authenticated production Financial remedies screen rendered the reviewer delegation control, zero qualified reviewers and zero assessed refund requests. Staff enrollment is waiting for the approved separately controlled identity. Executive qualification requires actual qualification evidence, scope and expiry after verified enrollment. No staff role or delegation was assigned.
+
+
+## 2026-12-12 — Mandatory documentation-first alignment audit
+- Owner directive: read controlling documentation before every implementation task. Added [mandatory gate](implementation/documentation-first.md) and [alignment audit](implementation/documentation-alignment-audit.md). Confirmed P09/P10 routine vs exceptional mismatch in live refund initiation and procurement approval; contextual UI and BI scope gaps also recorded. Latest Work sign-in and classroom setup evidence preserved; live zero products/orders/commitments/refunds, one Admin, both sandbox switches enabled. No runtime changes; do not proceed with more implementation before resolving traceability and approved policies.

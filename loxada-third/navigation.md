@@ -11,6 +11,10 @@ This folder is the persistent planning reference for the entire Loxada enterpris
 6. [Scenario lab](scenarios/README.md) — 538 scenario-driven BPO cases, role-specific optimizations and acceptance criteria.
 7. [diary.md](diary.md) — checkpoint and continuation instructions.
 
+## Mandatory implementation prerequisite
+
+**Read the [documentation-first implementation gate](implementation/documentation-first.md) before every implementation task.** The governing documentation is authoritative; compare existing behavior to its requirements before coding. See the [current alignment audit](implementation/documentation-alignment-audit.md). This requirement applies to all four systems.
+
 ## Continuation protocol
 Read these files before resuming planning. Do not rely on chat context alone. Keep documents synchronized whenever decisions change; distinguish established requirements from proposed design and open policies. If BPO exposes a missing CBP responsibility, explicitly revise CBP and record why. Do not blindly copy existing code/schema/data. First-pass CBP, broad BPO review, 538 scenario simulations and BPO consolidation v0.3 are documented. Data Warehousing/BI is a first-class academic focus. Comprehensive BPO Puksaan v0.4 completed at logical planning level; 538 primary references structurally verified and 24 targeted composite gates specified. Logical BPO v1.0 is finalized with design-policy defaults and targeted gap walkthrough; next: operational and dimensional data architecture and detailed acceptance-test planning. Then design logical and physical data architecture, backend/frontend/infrastructure, audit existing implementation for reuse, implement and verify. Keep existing production untouched during planning.
 
