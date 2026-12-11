@@ -112,3 +112,7 @@ Read [documentation-first gate](implementation/documentation-first.md), [second 
 
 ## Current checkpoint — customer terms, remedies and inventory
 Read [documentation-first gate](implementation/documentation-first.md), [second review](implementation/documentation-alignment-review-02.md), [latest alignment checkpoint](implementation/customer-remedy-inventory-alignment.md). B13/B16/B17 partial corrections deployed; B10/P06 compensation is next, then remaining physical exceptions, HQ core responsibilities and complete DW/OLAP, genuine acceptance. New checkout requires actual Executive-approved customer terms delivered to Merchandise. No invented approval or historical population; do not advance to MangaLightNovel.
+
+
+## Current checkpoint — P06 advance and balance
+Read [documentation-first gate](implementation/documentation-first.md), [prior alignment](implementation/customer-remedy-inventory-alignment.md), [supplier compensation checkpoint](implementation/supplier-compensation-advance.md). Complete P06 credit and fixed-fee/recovery, remaining physical exceptions, HQ core responsibilities, DW/OLAP/analytics, integrated acceptance. Do not advance to other departments yet.

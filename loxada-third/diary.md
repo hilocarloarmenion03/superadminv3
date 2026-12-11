@@ -212,3 +212,7 @@ All four V3 projects use main → production for future updates; use stable prod
 
 ## 2026-12-12 — Customer terms, physical remedies and inventory alignment
 - Nine tracked migrations (5 Merchandise, 4 HQ), versioned customer terms separate from spending authority, verified count loss and exact stock/cost conservation, same-SKU return replacement and post-shortfall recovery, three additional stock OLAP measures. Both production main business builds Ready; rollback regressions passed with limitations. Zero persistent orders/terms/commitments/budget; no actual money or signed browser acceptance. Supplier compensation inspected but not changed; HQ initiative/technical lifecycle and full BI still open. See [checkpoint](implementation/customer-remedy-inventory-alignment.md).
+
+
+## 2026-12-12 — P06 advance and balance alignment
+- Seven tracked migrations, accepted-unit advance/balance, exact HQ authority and source/DW conservation, own supplier reports, seven distinct rollback regression suites passed. HQ credit scope foundation only. See [checkpoint](implementation/supplier-compensation-advance.md). Fixed-fee, credit execution, advance recovery and remaining business/BI/acceptance gates open.
