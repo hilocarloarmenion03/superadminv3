@@ -100,3 +100,7 @@ The [initial account and authentication QA results](implementation/checkpoint-03
 
 ## Current alignment checkpoint — routine and exceptional authority
 Read [documentation-first gate](implementation/documentation-first.md), [alignment audit](implementation/documentation-alignment-audit.md), and [authority alignment checkpoint](implementation/authority-alignment.md) before any further implementation. P09/P10 standing procurement and routine paid cancellation baseline corrected, seven primary Merchandise Admin workspaces; remaining documented contradictions and integrated QA open. Do not advance to MangaLightNovel.
+
+
+## Current checkpoint — second implementation alignment review
+Read [second documentation-to-implementation review](implementation/documentation-alignment-review-02.md) alongside [mandatory gate](implementation/documentation-first.md) and [authority checkpoint](implementation/authority-alignment.md). 36 cross-layer findings, includes missing Executive/Technical Administrator CBP beyond Merchandise approval. Prioritize confirmed correctness contradictions, then missing HQ responsibilities, shared workflows, warehouse/OLAP and acceptance. No new implementation or commercial policy decision in audit.
