@@ -81,3 +81,6 @@ New [Anime repository](https://github.com/hebratech01/animev3) main cleaned (da3
 
 ## Actual implementation checkpoint 02
 [Authentication and database binding](implementation/checkpoint-02.md): four auth migrations, 14/14 SQL role tests, deployed sign-in and anonymous redirects, all four actual Data API readiness HTTP 200 in Singapore. Real positive login/enrollment, classroom boundary, lockfile and full runtime acceptance pending. Continue implementation, no broad planning.
+
+## Actual implementation checkpoint 03
+[Enrollment and authentication lifecycle](implementation/checkpoint-03.md): nine applied V3 migrations, 15 distinct SQL suite/system checks, 14 role regression checks, deployed enrollment/recovery routes and anonymous access denial. [Authorized staff bootstrap](implementation/bootstrap-auth.md) required for real account sessions; email/redirect configuration and positive login tests remain open. No persistent records or legacy changes.
