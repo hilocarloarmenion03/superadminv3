@@ -172,3 +172,10 @@ All four V3 projects use main → production for future updates; use stable prod
 - MangaLightNovel: https://mangalightnovelv3.vercel.app
 - Anime: https://animev3-mu.vercel.app
 - Merchandise: https://merchv3.vercel.app
+
+## 2026-12-12 — Merchandise–HQ production acceptance preflight
+
+- Reviewed the latest Merchandise checkpoints against the architecture acceptance gates and Headquarters main through `ecb2016`. IX02–IX06 remain open. The previous scheduled signed pings establish connectivity in both directions. Commercial transport, reconciliation and role-scoped analytics still require a real transaction chain.
+- Opened both official production domains in the cloud browser. Merchandise initially redirected to Vercel sign-in. On recheck, both Headquarters and Merchandise showed their Loxada sign-in forms directly. No deployment configuration was changed during this check. Application credentials were not available in this session and no positive application sign-in was observed.
+- Read-only production SQL confirmed four Merchandise provider identities and local accounts (one Administrator, one Buyer, one Wholesale Supplier and one Commission Supplier), and two HQ identities and local accounts (one Executive and one Technical Administrator). Both systems had zero financial reviewer delegations and zero period revisions. Merchandise had zero orders and HQ had zero budgets. These counts confirm preflight state only.
+- Next IX02–IX06 action: use authorized application sign-ins on both official domains. Enroll a separately controlled verified Merchandise Administrator through supported Auth and owner bootstrap, confirm the new Administrator signs in, then have the Executive qualify that reviewer and verify the signed source acknowledgement. Configure classroom-only checkout/shipping/settlement through the authorized controls before running the supplier-to-HQ procurement, retail, remedies and reconciled analytics chain. Record actual IDs, receipts and outcomes. Keep MangaLightNovel on hold.
