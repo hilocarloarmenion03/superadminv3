@@ -78,3 +78,6 @@ New [Anime repository](https://github.com/hebratech01/animev3) main cleaned (da3
 
 ## Actual implementation checkpoint 01
 [First execution checkpoint](implementation/checkpoint-01.md): three applied migrations in two V3 DBs; Merchandise private retail core, HQ warehouse and authority holds. Actual rollback SQL tests passed. Continue IX01–05 runtime auth, remote authority/source transport and real UI/BI; no more broad planning.
+
+## Actual implementation checkpoint 02
+[Authentication and database binding](implementation/checkpoint-02.md): four auth migrations, 14/14 SQL role tests, deployed sign-in and anonymous redirects, all four actual Data API readiness HTTP 200 in Singapore. Real positive login/enrollment, classroom boundary, lockfile and full runtime acceptance pending. Continue implementation, no broad planning.
