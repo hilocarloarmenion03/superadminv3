@@ -30,6 +30,11 @@ export function validateEvent(event, expected) {
       shape(p,["provider_account_key","provider_effect_id","kind","signed_minor","currency"]);
       if(![p.provider_account_key,p.provider_effect_id].every(id)||!minor(p.signed_minor)||p.currency!=="PHP"||!["charge","refund"].includes(p.kind)||(p.kind==="charge"?BigInt(p.signed_minor)<=0n:BigInt(p.signed_minor)>=0n))fail("invalid money");
       break;
+    case "stock.movement.recorded":
+      if(event.entity_type!=="stock_movement")fail("entity mismatch");
+      shape(p,["currency","movement_kind","quantity","sku_id","source_record_key","unit"]);
+      if(!id(p.sku_id)||!id(p.source_record_key)||!minor(p.quantity)||p.unit!=="each"||p.currency!=="PHP"||!["receipt","dispatch"].includes(p.movement_kind)||(p.movement_kind==="receipt"?BigInt(p.quantity)<=0n:BigInt(p.quantity)>=0n))fail("invalid stock movement");
+      break;
     default: fail("unsupported event");
   }
   return true;
