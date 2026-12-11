@@ -160,3 +160,7 @@ Implemented private role-scoped invitation/admission, hash-only codes, expiry/re
 
 ## 2026-12-12 — Merchandise paid cancellation, management margin, supplier performance and recovery
 - Nine tracked migrations: paid cancellation/shipping refund, line receipt discrepancy hold, separate recognized sales adjustments and sealed margin, supplier performance and bounded local recovery with active five-minute cron. See [checkpoint](implementation/merchandise-cancellation-margin-recovery.md). Rollback regressions passed; scheduled empty run observed. Positive authenticated circulation and second Administrator still blocked; permanent partial fulfillment and full BI/recovery acceptance remain open. No expansion to MangaLightNovel.
+
+
+## 2026-12-12 — Permanent shortfall, automatic signed transport, supplier analytics
+- 15 tracked migrations including rejected pg_net extension installation/removal; permanent shortfall and shipping refund review, partial warehouse facts, private scheduled signed transport both directions (live ping checks accepted first attempt), supplier forecasting/planning and financial OLAP. See [checkpoint](implementation/merchandise-shortfall-transport-supplier.md). Real staff enrollment and nonempty authenticated business acceptance still blocked; IX02–IX06 remain open, no MangaLightNovel expansion.
