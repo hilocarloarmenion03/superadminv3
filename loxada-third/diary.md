@@ -196,3 +196,7 @@ All four V3 projects use main → production for future updates; use stable prod
 
 ## 2026-12-12 — Mandatory documentation-first alignment audit
 - Owner directive: read controlling documentation before every implementation task. Added [mandatory gate](implementation/documentation-first.md) and [alignment audit](implementation/documentation-alignment-audit.md). Confirmed P09/P10 routine vs exceptional mismatch in live refund initiation and procurement approval; contextual UI and BI scope gaps also recorded. Latest Work sign-in and classroom setup evidence preserved; live zero products/orders/commitments/refunds, one Admin, both sandbox switches enabled. No runtime changes; do not proceed with more implementation before resolving traceability and approved policies.
+
+
+## 2026-12-12 — Documentation alignment: standing vs exceptional authority
+- Five tracked migrations (3 Merch, 2 HQ), reviewed exact recurring procurement policy with automatic atomic holds; signed standing routine paid cancellation policy/version, local per-order/cumulative cap and exact item/shipping refunds, HQ usage receipts; seven primary Administrator workspaces. Rollback regression suites passed, both production business builds Ready, no actual policies/budget/refunds/commitments/orders created. See [authority alignment checkpoint](implementation/authority-alignment.md). Prior Work classroom setup preserved. Remaining P09 terms/other remedies, P06 compensation, replacement/pick-pack, OLAP/recovery and genuine signed/browser acceptance open. IX02–IX06 continue.

@@ -96,3 +96,7 @@ New [Anime repository](https://github.com/hebratech01/animev3) main cleaned (da3
 ## Initial accounts provisioned and verified
 
 The [initial account and authentication QA results](implementation/checkpoint-03.md#initial-account-provisioning-and-live-auth-qa) supersede the earlier direct Auth network blocker. All 14 V3 accounts have local roles and genuine Supabase login verification. Hosted Auth policy configuration and email verification/recovery remain open.
+
+
+## Current alignment checkpoint — routine and exceptional authority
+Read [documentation-first gate](implementation/documentation-first.md), [alignment audit](implementation/documentation-alignment-audit.md), and [authority alignment checkpoint](implementation/authority-alignment.md) before any further implementation. P09/P10 standing procurement and routine paid cancellation baseline corrected, seven primary Merchandise Admin workspaces; remaining documented contradictions and integrated QA open. Do not advance to MangaLightNovel.
