@@ -55,6 +55,11 @@ export function validateEvent(event, expected) {
       shape(p,["cost_kind","cost_minor","currency","fulfillment_line_id","quantity","stock_movement_id","unit"]);
       if(![p.fulfillment_line_id,p.stock_movement_id].every(id)||!minor(p.cost_minor)||BigInt(p.cost_minor)<0n||!positive(p.quantity)||!["delivery","return"].includes(p.cost_kind)||p.currency!=="PHP"||p.unit!=="each")fail("invalid acquisition cost");
       break;
+    case "shipping.refund.confirmed":
+      if(event.entity_type!=="refund_operation")fail("entity mismatch");
+      shape(p,["amount_minor","charge_key","currency","obligation_id","order_id","provider_effect_key"]);
+      if(![p.charge_key,p.obligation_id,p.order_id,p.provider_effect_key].every(id)||!positive(p.amount_minor)||p.currency!=="PHP")fail("invalid shipping refund");
+      break;
     default: fail("unsupported event");
   }
   return true;
