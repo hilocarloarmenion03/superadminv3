@@ -33,7 +33,7 @@ export function validateEvent(event, expected) {
     case "stock.movement.recorded":
       if(event.entity_type!=="stock_movement")fail("entity mismatch");
       shape(p,["currency","movement_kind","quantity","sku_id","source_record_key","unit"]);
-      if(!id(p.sku_id)||!id(p.source_record_key)||!minor(p.quantity)||p.unit!=="each"||p.currency!=="PHP"||!["receipt","dispatch"].includes(p.movement_kind)||(p.movement_kind==="receipt"?BigInt(p.quantity)<=0n:BigInt(p.quantity)>=0n))fail("invalid stock movement");
+      if(!id(p.sku_id)||!id(p.source_record_key)||!minor(p.quantity)||p.unit!=="each"||p.currency!=="PHP"||!["receipt","dispatch","return"].includes(p.movement_kind)||(p.movement_kind!=="dispatch"?BigInt(p.quantity)<=0n:BigInt(p.quantity)>=0n))fail("invalid stock movement");
       break;
     case "supplier.payable.recognized":
       if(event.entity_type!=="supplier_payable")fail("entity mismatch");
@@ -44,6 +44,11 @@ export function validateEvent(event, expected) {
       if(event.entity_type!=="supplier_settlement")fail("entity mismatch");
       shape(p,["amount_minor","currency","payable_key","provider_effect_key","supplier_key"]);
       if(![p.payable_key,p.provider_effect_key,p.supplier_key].every(id)||!positive(p.amount_minor)||p.currency!=="PHP")fail("invalid settlement");
+      break;
+    case "customer.refund.confirmed":
+      if(event.entity_type!=="refund_operation")fail("entity mismatch");
+      shape(p,["amount_minor","charge_key","currency","order_line_key","provider_effect_key"]);
+      if(![p.charge_key,p.order_line_key,p.provider_effect_key].every(id)||!positive(p.amount_minor)||p.currency!=="PHP")fail("invalid refund");
       break;
     default: fail("unsupported event");
   }
