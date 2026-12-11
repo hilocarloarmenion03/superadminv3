@@ -1,0 +1,31 @@
+begin;
+do $$
+declare sid bigint;stamp text;d date;sku text:=gen_random_uuid()::text;cust text:=gen_random_uuid()::text;oid text:=gen_random_uuid()::text;line_key text:=gen_random_uuid()::text;ship text:=gen_random_uuid()::text;dispatch_key text:=gen_random_uuid()::text;return_key text:=gen_random_uuid()::text;common jsonb;e jsonb;cost jsonb;k bigint;res jsonb;q jsonb;blocked boolean:=false;
+begin
+ select source_id into strict sid from loxada_dw.source_registry where namespace='merch-v3-classroom' and enabled;
+ stamp:=to_char(clock_timestamp() at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');d:=((stamp::timestamptz) at time zone 'Asia/Manila')::date;
+ common:=jsonb_build_object('contract_version',1,'schema_version',1,'source_namespace','merch-v3-classroom','environment','classroom','department','merchandise','entity_version',1,'occurred_at',stamp,'recorded_at',stamp);
+ cost:=common||jsonb_build_object('event_id',gen_random_uuid()::text,'event_type','sale.cost.recorded','entity_type','sale_cost','entity_id',dispatch_key,'effect_key','sale-cost:'||dispatch_key,'payload',jsonb_build_object('currency','PHP','cost_kind','delivery','cost_minor','16000','fulfillment_line_id',ship,'stock_movement_id',dispatch_key,'quantity','2','unit','each'));
+ k:=loxada_dw.stage_event(sid,cost);
+ begin perform loxada_dw.apply_event(k);exception when sqlstate '55000' then blocked:=true;end;
+ if not blocked then raise exception 'missing fulfillment accepted';end if;
+ e:=common||jsonb_build_object('event_id',gen_random_uuid()::text,'event_type','order.line.accepted','entity_type','order_line','entity_id',line_key,'effect_key','accept:'||line_key,'payload',jsonb_build_object('currency','PHP','customer_key',cust,'net_minor','25000','offer_version_id',gen_random_uuid()::text,'order_id',oid,'quantity','2','sku_id',sku,'unit','each'));
+ perform loxada_dw.apply_event(loxada_dw.stage_event(sid,e));
+ e:=common||jsonb_build_object('event_id',gen_random_uuid()::text,'event_type','sale.line.fulfilled','entity_type','fulfillment_line','entity_id',ship,'effect_key','fulfill:'||ship,'payload',jsonb_build_object('currency','PHP','net_minor','25000','order_line_id',line_key,'quantity','2','shipment_line_id',ship,'unit','each'));
+ perform loxada_dw.apply_event(loxada_dw.stage_event(sid,e));
+ blocked:=false;begin perform loxada_dw.apply_event(k);exception when sqlstate '55000' then blocked:=true;end;
+ if not blocked then raise exception 'missing stock movement accepted';end if;
+ e:=common||jsonb_build_object('event_id',gen_random_uuid()::text,'event_type','stock.movement.recorded','entity_type','stock_movement','entity_id',dispatch_key,'effect_key','stock:'||dispatch_key,'payload',jsonb_build_object('currency','PHP','movement_kind','dispatch','quantity','-2','sku_id',sku,'source_record_key',gen_random_uuid()::text,'unit','each'));
+ perform loxada_dw.apply_event(loxada_dw.stage_event(sid,e));perform loxada_dw.apply_event(k);
+ if loxada_dw.apply_event(k) then raise exception 'duplicate cost applied';end if;
+ e:=common||jsonb_build_object('event_id',gen_random_uuid()::text,'event_type','stock.movement.recorded','entity_type','stock_movement','entity_id',return_key,'effect_key','stock:'||return_key,'payload',jsonb_build_object('currency','PHP','movement_kind','return','quantity','1','sku_id',sku,'source_record_key',gen_random_uuid()::text,'unit','each'));
+ perform loxada_dw.apply_event(loxada_dw.stage_event(sid,e));
+ e:=common||jsonb_build_object('event_id',gen_random_uuid()::text,'event_type','sale.cost.recorded','entity_type','sale_cost','entity_id',return_key,'effect_key','sale-cost:'||return_key,'payload',jsonb_build_object('currency','PHP','cost_kind','return','cost_minor','8000','fulfillment_line_id',ship,'stock_movement_id',return_key,'quantity','1','unit','each'));
+ perform loxada_dw.apply_event(loxada_dw.stage_event(sid,e));
+ q:=jsonb_build_object('measure','delivered_cost','row','sku','column','none','start',d,'end',d,'sku',sku);
+ res:=loxada_dw.query_merchandise(q);if res->'cells'->0->>'value' is distinct from '16000' then raise exception 'delivery measure: %',res;end if;
+ res:=loxada_dw.query_merchandise(q||jsonb_build_object('measure','returned_cost'));if res->'cells'->0->>'value' is distinct from '8000' then raise exception 'return measure';end if;
+ res:=loxada_dw.query_merchandise(q||jsonb_build_object('measure','net_acquisition_cost'));if res->'cells'->0->>'value' is distinct from '8000' then raise exception 'net measure';end if;
+end$$;
+select 'passed: dependency deferral, delivery and return cost facts, replay, and net acquisition cost' result;
+rollback;
