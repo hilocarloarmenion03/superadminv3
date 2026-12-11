@@ -75,3 +75,6 @@ New [Anime repository](https://github.com/hebratech01/animev3) main cleaned (da3
 
 ## Current checkpoint — Four-system integration v1.0
 [Integration architecture](integration-architecture/README.md) is controlling for the actual four V3 repos/DBs; supersedes single DB and monorepo assumptions. Next actual implementation IX01–02, then HQ authority and central ETL/OLAP. Initial event contract code and 18 structural assertions; no deployed integration endpoints/schema. No further broad planning.
+
+## Actual implementation checkpoint 01
+[First execution checkpoint](implementation/checkpoint-01.md): three applied migrations in two V3 DBs; Merchandise private retail core, HQ warehouse and authority holds. Actual rollback SQL tests passed. Continue IX01–05 runtime auth, remote authority/source transport and real UI/BI; no more broad planning.
