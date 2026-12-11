@@ -164,3 +164,11 @@ Implemented private role-scoped invitation/admission, hash-only codes, expiry/re
 
 ## 2026-12-12 — Permanent shortfall, automatic signed transport, supplier analytics
 - 15 tracked migrations including rejected pg_net extension installation/removal; permanent shortfall and shipping refund review, partial warehouse facts, private scheduled signed transport both directions (live ping checks accepted first attempt), supplier forecasting/planning and financial OLAP. See [checkpoint](implementation/merchandise-shortfall-transport-supplier.md). Real staff enrollment and nonempty authenticated business acceptance still blocked; IX02–IX06 remain open, no MangaLightNovel expansion.
+
+
+## 2026-12-12 — Owner-directed production access and deployment rule
+All four V3 projects use main → production for future updates; use stable production domains only. Latest production deployments were verified READY from main before the change. Owner requested removal of the additional Vercel sign-in on the production domains. Vercel Authentication was changed from All Deployments to Standard Protection (prod_deployment_urls_and_all_previews) on all four projects and re-read successfully. Requested automatic domain assignment and disabled preview deployments in the same updates; the connector does not return those two settings for independent verification. Preview/generated deployment URLs retain protection where applicable. Stable production domains are now intended to be publicly reachable: this explicitly supersedes the earlier outer Vercel classroom-only browser gate, but does not authorize disabling application authentication, role checks, RLS, invitation constraints, or enabling real financial operations. Classroom-only business data/financial policies and unfinished acceptance gates remain. Reverify anonymous protected-route denial, enrollment controls, and application sign-in on all four stable domains before seeding operational data. Unauthenticated HTTP/browser verification could not be completed in this turn.
+- Headquarters: https://superadminv3.vercel.app
+- MangaLightNovel: https://mangalightnovelv3.vercel.app
+- Anime: https://animev3-mu.vercel.app
+- Merchandise: https://merchv3.vercel.app
