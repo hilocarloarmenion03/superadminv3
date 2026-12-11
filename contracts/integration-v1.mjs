@@ -65,6 +65,11 @@ export function validateEvent(event, expected) {
       shape(p,["currency","refund_key","fulfillment_line_id","reduction_minor"]);
       if(![p.refund_key,p.fulfillment_line_id].every(id)||!minor(p.reduction_minor)||BigInt(p.reduction_minor)<0n||p.currency!=="PHP")fail("invalid recognition adjustment");
       break;
+    case "shipment.line.shortfall_resolved":
+      if(event.entity_type!=="shipment_line"||event.entity_id!==p.shipment_line_id)fail("entity mismatch");
+      shape(p,["currency","order_line_id","shipment_line_id","stock_movement_id","received_quantity","missing_quantity","received_minor","missing_minor","received_cost_minor","missing_cost_minor","refund_key","unit"]);
+      if(![p.order_line_id,p.shipment_line_id,p.stock_movement_id,p.refund_key].every(id)||![p.received_quantity,p.missing_quantity,p.received_minor,p.missing_minor,p.received_cost_minor,p.missing_cost_minor].every(v=>minor(v)&&BigInt(v)>=0n)||BigInt(p.received_quantity)+BigInt(p.missing_quantity)<=0n||p.currency!=="PHP"||p.unit!=="each")fail("invalid shortfall");
+      break;
     default: fail("unsupported event");
   }
   return true;
