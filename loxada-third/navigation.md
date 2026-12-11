@@ -134,3 +134,6 @@ Read [documentation-first gate](implementation/documentation-first.md) and [supp
 
 ## Current checkpoint — Merchandise first / advance recovery
 Read [documentation-first gate](implementation/documentation-first.md) and [advance recovery checkpoint](implementation/supplier-advance-recovery.md). Owner prioritizes finishing Merchandise first. Exact agreed unused advance recovery implemented with separate warehouse fact; rollback regressions passed and production ready. Next authorized contract amendments/termination, remaining physical/customer/after-sales and BI processes, genuine acceptance; HQ only as necessary dependency. Hold MangaLightNovel and Anime.
+
+## Current Merchandise checkpoint — parallel ownership and mixed inspection
+This session: Merchandise first, then HQ. Anime separate session; MangaLightNovel may be separate. See [mixed inspection checkpoint](implementation/mixed-supplier-inspection.md). Previous hold is not a prohibition on separate owners implementing their own department; acceptance gates unchanged. Coordinate shared interfaces; use current main and preserve peer namespaces. Finish remaining Merchandise requirements and acceptance before independent HQ work.
