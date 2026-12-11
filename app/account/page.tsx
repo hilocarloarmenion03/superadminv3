@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function AccountPage() {
   const account = await getCurrentAccount();
   if (!account) redirect("/");
+  if (account.role === "technical_administrator") redirect("/account/health");
   return (
     <main className="account-frame">
       <header className="account-header">
