@@ -131,3 +131,6 @@ Read [documentation-first gate](implementation/documentation-first.md) and [fixe
 
 ## Current checkpoint — P06 supplier credit application
 Read [documentation-first gate](implementation/documentation-first.md) and [supplier credit checkpoint](implementation/supplier-credit-application.md). Negotiated credit scope, actual note and noncash/advance/cash allocation implemented across both systems and DW; four new and four prior rollback suites passed; production Ready. Next advance recovery and authorized amendment/termination, physical exceptions, HQ responsibilities and DW/OLAP, genuine IX02–IX06. Hold other departments.
+
+## Current checkpoint — Merchandise first / advance recovery
+Read [documentation-first gate](implementation/documentation-first.md) and [advance recovery checkpoint](implementation/supplier-advance-recovery.md). Owner prioritizes finishing Merchandise first. Exact agreed unused advance recovery implemented with separate warehouse fact; rollback regressions passed and production ready. Next authorized contract amendments/termination, remaining physical/customer/after-sales and BI processes, genuine acceptance; HQ only as necessary dependency. Hold MangaLightNovel and Anime.
