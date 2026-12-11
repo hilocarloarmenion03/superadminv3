@@ -45,6 +45,16 @@ export function validateEvent(event, expected) {
       shape(p,["amount_minor","currency","payable_key","provider_effect_key","supplier_key"]);
       if(![p.payable_key,p.provider_effect_key,p.supplier_key].every(id)||!positive(p.amount_minor)||p.currency!=="PHP")fail("invalid settlement");
       break;
+    case "supplier.advance.confirmed":
+      if(event.entity_type!=="supplier_advance")fail("entity mismatch");
+      shape(p,["amount_minor","commitment_key","currency","provider_effect_key","supplier_key"]);
+      if(![p.commitment_key,p.provider_effect_key,p.supplier_key].every(id)||!positive(p.amount_minor)||p.currency!=="PHP")fail("invalid advance");
+      break;
+    case "supplier.balance.closed":
+      if(event.entity_type!=="supplier_balance")fail("entity mismatch");
+      shape(p,["advance_key","advance_minor","cash_minor","currency","gross_minor","payable_key","provider_effect_key","supplier_key"]);
+      if(![p.advance_key,p.payable_key,p.provider_effect_key,p.supplier_key].every(id)||!positive(p.advance_minor)||!positive(p.gross_minor)||!minor(p.cash_minor)||BigInt(p.cash_minor)<0n||BigInt(p.advance_minor)+BigInt(p.cash_minor)!==BigInt(p.gross_minor)||(BigInt(p.cash_minor)===0n)!==(p.provider_effect_key==="none")||p.currency!=="PHP")fail("invalid balance closure");
+      break;
     case "customer.refund.confirmed":
       if(event.entity_type!=="refund_operation")fail("entity mismatch");
       shape(p,["amount_minor","charge_key","currency","order_line_key","provider_effect_key"]);
