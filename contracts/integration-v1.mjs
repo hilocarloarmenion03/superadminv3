@@ -35,6 +35,16 @@ export function validateEvent(event, expected) {
       shape(p,["currency","movement_kind","quantity","sku_id","source_record_key","unit"]);
       if(!id(p.sku_id)||!id(p.source_record_key)||!minor(p.quantity)||p.unit!=="each"||p.currency!=="PHP"||!["receipt","dispatch"].includes(p.movement_kind)||(p.movement_kind==="receipt"?BigInt(p.quantity)<=0n:BigInt(p.quantity)>=0n))fail("invalid stock movement");
       break;
+    case "supplier.payable.recognized":
+      if(event.entity_type!=="supplier_payable")fail("entity mismatch");
+      shape(p,["amount_minor","commitment_key","currency","due_on","receipt_key","supplier_key"]);
+      if(![p.commitment_key,p.receipt_key,p.supplier_key].every(id)||!positive(p.amount_minor)||p.currency!=="PHP"||typeof p.due_on!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(p.due_on)||!stamp(p.due_on+"T00:00:00.000Z"))fail("invalid payable");
+      break;
+    case "supplier.settlement.confirmed":
+      if(event.entity_type!=="supplier_settlement")fail("entity mismatch");
+      shape(p,["amount_minor","currency","payable_key","provider_effect_key","supplier_key"]);
+      if(![p.payable_key,p.provider_effect_key,p.supplier_key].every(id)||!positive(p.amount_minor)||p.currency!=="PHP")fail("invalid settlement");
+      break;
     default: fail("unsupported event");
   }
   return true;
