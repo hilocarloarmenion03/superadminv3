@@ -14,11 +14,17 @@ begin
  if loxada_dw.apply_event(k) then raise exception 'refund replay';end if;
  e:=base||jsonb_build_object('event_id',gen_random_uuid()::text,'event_type','stock.movement.recorded','entity_type','stock_movement','entity_id',movement,'effect_key','stock:'||movement,'payload',jsonb_build_object('currency','PHP','movement_kind','return','quantity','1','sku_id',sku,'source_record_key',rid,'unit','each'));
  perform loxada_dw.apply_event(loxada_dw.stage_event(sid,e));
+ e:=base||jsonb_build_object('event_id',gen_random_uuid()::text,'event_type','stock.movement.recorded','entity_type','stock_movement','entity_id',gen_random_uuid()::text,'effect_key','count:'||movement,'payload',jsonb_build_object('currency','PHP','movement_kind','count_loss','quantity','-1','sku_id',sku,'source_record_key',gen_random_uuid()::text,'unit','each'));
+ k:=loxada_dw.stage_event(sid,e);perform loxada_dw.apply_event(k);
+ if loxada_dw.apply_event(k) then raise exception 'count loss replay';end if;
+ if not exists(select 1 from loxada_dw.fact_stock_movement where inbox_id=k and movement_kind='count_loss' and quantity=-1) then raise exception 'loss fact missing';end if;
  q:=jsonb_build_object('measure','cash_refunded','row','sku','column','none','start',d,'end',d,'sku',sku);
  result:=loxada_dw.query_merchandise(q);
  if result->'cells'->0->>'value'<>'12500' then raise exception 'refund measure';end if;
  result:=loxada_dw.query_merchandise(q||jsonb_build_object('measure','stock_returned'));
  if result->'cells'->0->>'value'<>'1' then raise exception 'returned stock measure';end if;
+ result:=loxada_dw.query_merchandise(q||jsonb_build_object('measure','stock_net'));
+ if result->'cells'->0->>'value'<>'0' then raise exception 'count loss omitted from net';end if;
  if not exists(select 1 from loxada_dw.fact_customer_refund where refund_key=rid and signed_minor=-12500) then raise exception 'negative refund fact';end if;
 end$$;
 select 'passed: negative refund fact, replay, returned stock and analytical measures' result;
