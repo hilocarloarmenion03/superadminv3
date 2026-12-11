@@ -237,3 +237,7 @@ All four V3 projects use main → production for future updates; use stable prod
 
 ## 2026-12-12 — Parallel department ownership / mixed supplier inspection
 - Owner: this session completes Merchandise first, then HQ; Anime handled by another session, MangaLightNovel may be assigned separately. Other department runtime untouched. Merchandise migration, exact mixed receiving quantities and contextual form; new and three prior rollback suites passed, zero persistent fixtures/ACL verified. See [mixed inspection checkpoint](implementation/mixed-supplier-inspection.md). UI e97e38c BUILDING at initial check. Authorized amendment/termination and remaining Merchandise scope, actual acceptance open.
+
+
+## 2026-12-12 — Owner-authorized parallel Anime implementation
+- Owner explicitly directs Anime V3 implementation to begin in parallel and reports the other chat was informed. This supersedes the prior Anime hold and sequential IX07 start restriction for Anime only; Merchandise acceptance remains required and MangaLightNovel status is not changed by this authorization. Shared HQ changes must be coordinated, preserve existing commercial contracts and avoid overwriting concurrent work. All documentation-first, clean-room, independent DB/auth, main/production, classroom-only financial and zero-additional-cost constraints remain. No acceptance gate is waived. Start with Anime-specific source/runtime traceability and the smallest justified acquisition-to-release foundation; do not claim deployed or tested behavior without evidence.
