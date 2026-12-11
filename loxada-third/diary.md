@@ -144,3 +144,7 @@ Implemented private role-scoped invitation/admission, hash-only codes, expiry/re
 
 ## 2026-12-11 — Merchandise–HQ integrated slice continuation
 - Three Merchandise and five HQ migrations: receipt observation and payable/settlement, stock/supplier financial source facts, Executive budget and authority interface, initial central dimensional query, signed scoped Merchandise analytics requests. Rollback regressions passed as documented in [integrated slice checkpoint](implementation/merchandise-hq-continuation.md). No persistent operational fixtures, no real charge/payout, no legacy or paid changes. Live signed application E2E, remaining business processes and all-four-analytics acceptance still open.
+
+
+## 2026-12-11 — Reconciliation, product rights/media, line-level returns
+- Seven tracked migrations across Merchandise and HQ: exact acknowledged batch reconciliation, reviewed rights gate and revocation, private media storage and gallery, line-specific physical return and capped refund proposal. All cited rollback regressions passed; both production business builds Ready. No real transfer, final data or legacy changes. See [continuation checkpoint](implementation/merchandise-rights-remedies-reconciliation.md) for scope, verified results, decisions and remaining gates.
