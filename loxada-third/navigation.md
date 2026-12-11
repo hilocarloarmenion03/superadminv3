@@ -119,3 +119,6 @@ Read [documentation-first gate](implementation/documentation-first.md), [prior a
 
 ## Current checkpoint — targeted supplier concerns, custody and technical health
 Read [documentation-first gate](implementation/documentation-first.md), [P06 advance and balance checkpoint](implementation/supplier-compensation-advance.md), and [targeted alignment checkpoint](implementation/targeted-alignment-custody-health.md). Exact supplier payable concerns and quarantine removal and factual technical health implemented in part. Complete outstanding contract compensation, physical exceptions, HQ initiatives/technical lifecycle, DW/BI and genuine integrated acceptance. Do not advance to MangaLightNovel or Anime.
+
+## Current checkpoint — supplier negotiation and completion
+Read [documentation-first gate](implementation/documentation-first.md) and [supplier negotiation/completion checkpoint](implementation/supplier-negotiation-completion.md). Pre-binding quotation revision lineage and separate supply/financial reconciliation implemented with two structural rollback suites passed. Complete remaining P06 fixed fee, credit and recovery, physical exceptions, HQ core duties, DW/BI and genuine IX02–IX06 acceptance; no other-department expansion.
