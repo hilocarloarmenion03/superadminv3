@@ -152,3 +152,7 @@ Implemented private role-scoped invitation/admission, hash-only codes, expiry/re
 
 ## 2026-12-12 — Merchandise financial remedies, cost and reconciled analytics
 - 19 tracked migrations (11 Merchandise, 8 HQ); reviewer delegation and independent refund assessment, exact HQ authority and classroom refund lifecycle, returned-stock disposition and moving weighted-average cost, negative refund/return warehouse facts, exact period revisions and initial four analytical paths. See [finance, cost and analytics checkpoint](implementation/merchandise-finance-cost-analytics.md). Rollback tests passed for the listed paths; one multi-line regression blocked, no actual authenticated HTTPS/browser acceptance, real payment or final data population. Continue IX02–IX06 before MangaLightNovel.
+
+
+## 2026-12-12 — Merchandise–HQ acceptance corrections
+- Seven tracked migrations (five Merchandise, two HQ): signed reviewer revocation/acknowledgement, delivered and returned acquisition cost evidence, paid-dispatch hold, domain-to-outbox integrity gate. Both production business builds Ready; rollback tests and remaining gaps documented in [acceptance corrections checkpoint](implementation/merchandise-acceptance-corrections.md). One active Admin, zero operational fixtures, no live signed/browser acceptance. Continue IX02–IX06.
