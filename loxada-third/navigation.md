@@ -88,3 +88,7 @@ New [Anime repository](https://github.com/hebratech01/animev3) main cleaned (da3
 ## Initial account and classroom access QA
 
 [Checkpoint 03 follow-up](implementation/checkpoint-03.md#classroom-access-and-initial-account-qa-follow-up) records all-deployment Vercel Authentication across the four V3 apps and the outstanding direct Supabase Auth boundary. Initial accounts and genuine session QA are pending.
+
+## Initial accounts provisioned and verified
+
+The [initial account and authentication QA results](implementation/checkpoint-03.md#initial-account-provisioning-and-live-auth-qa) supersede the earlier direct Auth network blocker. All 14 V3 accounts have local roles and genuine Supabase login verification. Hosted Auth policy configuration and email verification/recovery remain open.
