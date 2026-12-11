@@ -125,3 +125,6 @@ Read [documentation-first gate](implementation/documentation-first.md) and [supp
 
 ## Current checkpoint — normal supplier completion evidence
 Read [documentation-first gate](implementation/documentation-first.md) and [supplier completion record](implementation/supplier-completion-record.md). Normal accepted-unit supply/settlement completion record is evidence-versioned and superseded when later concerns arise; structural regression passed. Finish P06 remaining compensation methods, physical exceptions, HQ responsibilities, DW/OLAP and genuine IX02–IX06 acceptance; hold other departments.
+
+## Current checkpoint — P06 fixed-fee compensation
+Read [documentation-first gate](implementation/documentation-first.md) and [fixed-fee checkpoint](implementation/fixed-fee-compensation.md). Exact fixed total with negotiated acceptance allocation implemented across both systems and DW, rollback tests and production builds passed. Complete credit/recovery and remaining P06 semantics, physical/HQ/DW responsibilities and genuine IX02–IX06 acceptance. Hold MangaLightNovel and Anime.
