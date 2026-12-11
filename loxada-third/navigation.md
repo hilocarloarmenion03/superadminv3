@@ -104,3 +104,7 @@ Read [documentation-first gate](implementation/documentation-first.md), [alignme
 
 ## Current checkpoint — second implementation alignment review
 Read [second documentation-to-implementation review](implementation/documentation-alignment-review-02.md) alongside [mandatory gate](implementation/documentation-first.md) and [authority checkpoint](implementation/authority-alignment.md). 36 cross-layer findings, includes missing Executive/Technical Administrator CBP beyond Merchandise approval. Prioritize confirmed correctness contradictions, then missing HQ responsibilities, shared workflows, warehouse/OLAP and acceptance. No new implementation or commercial policy decision in audit.
+
+
+## Current checkpoint — second review corrections
+Read [documentation-first gate](implementation/documentation-first.md), [second review](implementation/documentation-alignment-review-02.md) and [corrections checkpoint](implementation/second-review-corrections.md). B12/B14/B15/B19 corrected in part, latest Merchandise production Ready, remaining acceptance and business process gaps open. Continue P09/P10 and P06/P08 alignment, HQ initiatives/technical responsibilities and BI; do not advance to MangaLightNovel.
