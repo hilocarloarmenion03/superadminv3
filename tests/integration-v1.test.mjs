@@ -1,0 +1,12 @@
+import { validateEvent } from '../contracts/integration-v1.mjs';
+function runContractTests(validate) {
+  const scope={source_namespace:"me-ci-01",environment:"ci",department:"merchandise"};
+  const base={contract_version:1,schema_version:1,...scope,event_id:"event-1",event_type:"order.line.accepted",entity_type:"order_line",entity_id:"line-1",entity_version:1,effect_key:"accept-line-1",occurred_at:"2022-01-01T00:00:00.000Z",recorded_at:"2026-12-11T00:00:00.000Z",payload:{order_id:"order-1",customer_key:"customer-1",sku_id:"sku-1",offer_version_id:"offer-1",quantity:"2",unit:"each",net_minor:"10000",currency:"PHP"}};
+  const sale={...base,event_type:"sale.line.fulfilled",entity_type:"fulfillment_line",payload:{order_line_id:"line-1",shipment_line_id:"shipment-1",quantity:"1",unit:"each",net_minor:"5000",currency:"PHP"}};
+  const charge={...base,event_type:"money.verified",entity_type:"money_event",payload:{provider_account_key:"sandbox-provider",provider_effect_id:"charge-1",kind:"charge",signed_minor:"10000",currency:"PHP"}};
+  const refund={...charge,payload:{...charge.payload,kind:"refund",signed_minor:"-5000"}};
+  const tests=[["accepted line",base,true],["fulfilled line",sale,true],["verified charge",charge,true],["verified refund",refund,true],["wrong source",{...base,source_namespace:"other"},false],["wrong environment",{...base,environment:"local"},false],["unknown schema",{...base,schema_version:2},false],["unknown event",{...base,event_type:"unknown"},false],["wrong entity",{...base,entity_type:"money_event"},false],["extra private field",{...base,payload:{...base.payload,email:"person@example.invalid"}},false],["float amount",{...base,payload:{...base.payload,net_minor:100.5}},false],["overflow",{...base,payload:{...base.payload,net_minor:"9223372036854775808"}},false],["zero qty",{...base,payload:{...base.payload,quantity:"0"}},false],["negative charge",{...charge,payload:{...charge.payload,signed_minor:"-1"}},false],["positive refund",{...refund,payload:{...refund.payload,signed_minor:"1"}},false],["invalid date",{...base,occurred_at:"2022-02-30T00:00:00.000Z"},false],["future effective event",{...base,occurred_at:"2027-01-01T00:00:00.000Z"},false],["wrong currency",{...base,payload:{...base.payload,currency:"USD"}},false]];
+  for(const [name,event,expected] of tests){let actual=false;try{actual=validate(event,scope)===true}catch{}if(actual!==expected)throw Error("failed "+name);}
+  return tests.length;
+}
+console.log(`${runContractTests(validateEvent)} structural assertions passed`);

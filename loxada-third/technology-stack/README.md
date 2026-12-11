@@ -13,3 +13,6 @@ Next: comprehensive cross-layer What–Why Puksaan and actual prior repository r
 
 ## Legacy reuse and region handoff
 [Reuse audit](../reuse-audit/README.md) records actual old source candidates and confirmed Free/US East DB inventory. New isolated Third Singapore preferred; no blind reuse of legacy migrations, no assumption of free slot, no legacy cutover. See region gates. Actual clean builds and isolation remain pending.
+
+## V3 topology supersession
+[Four-System Integration Architecture](../integration-architecture/README.md) replaces single-DB/monorepo assumptions with four independent repos/DBs/auth realms, versioned integration contracts and HQ warehouse. Zero-cost restrictions retained.

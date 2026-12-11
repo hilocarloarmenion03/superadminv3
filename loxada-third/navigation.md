@@ -72,3 +72,6 @@ New [MangaLightNovel repository](https://github.com/lozadatech01/mangalightnovel
 
 ## Current checkpoint — clean-room Anime v3
 New [Anime repository](https://github.com/hebratech01/animev3) main cleaned (da3d494afa08bafc5dc4dd0eb790f947db46edb1); separate animev3DB Singapore verified. HQ, MangaLightNovel and Anime foundations clean; Merchandise pending. No business implementation, schema/data or legacy import. Maintain clean-room and zero-cost constraint; resolve four-DB architecture before business implementation.
+
+## Current checkpoint — Four-system integration v1.0
+[Integration architecture](integration-architecture/README.md) is controlling for the actual four V3 repos/DBs; supersedes single DB and monorepo assumptions. Next actual implementation IX01–02, then HQ authority and central ETL/OLAP. Initial event contract code and 18 structural assertions; no deployed integration endpoints/schema. No further broad planning.

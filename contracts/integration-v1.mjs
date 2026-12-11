@@ -1,0 +1,36 @@
+// Clean-room v1 initial Merchandise event envelope and payload validation.
+// Input expected scope MUST be resolved by authenticated server registry; this module is not authentication,
+// authorization, durable deduplication, accounting validation or ETL. Corrections/allocations/other events not yet supported.
+export function validateEvent(event, expected) {
+  const fail=(reason)=>{throw new Error(reason)};
+  const shape=(o,keys)=>{if(!o||typeof o!=="object"||Array.isArray(o)||Object.keys(o).length!==keys.length||keys.some(k=>!Object.hasOwn(o,k)))fail("invalid fields");};
+  const id=(v)=>typeof v==="string"&&/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(v);
+  const stamp=(v)=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
+  const minor=(v)=>typeof v==="string"&&/^(0|[1-9]\d{0,18}|-[1-9]\d{0,18})$/.test(v)&&BigInt(v)>=-9223372036854775808n&&BigInt(v)<=9223372036854775807n;
+  const positive=(v)=>minor(v)&&BigInt(v)>0n;
+  shape(event,["contract_version","schema_version","source_namespace","environment","department","event_id","event_type","entity_type","entity_id","entity_version","effect_key","occurred_at","recorded_at","payload"]);
+  if(event.contract_version!==1||event.schema_version!==1)fail("unsupported version");
+  if(!expected||!id(expected.source_namespace)||!["classroom","local","ci"].includes(expected.environment)||expected.department!=="merchandise"||event.source_namespace!==expected.source_namespace||event.environment!==expected.environment||event.department!==expected.department)fail("source scope mismatch");
+  if(!id(event.event_id)||!id(event.entity_id)||!id(event.effect_key)||!Number.isSafeInteger(event.entity_version)||event.entity_version<1)fail("invalid identity");
+  if(!stamp(event.occurred_at)||!stamp(event.recorded_at)||Date.parse(event.occurred_at)>Date.parse(event.recorded_at))fail("invalid time");
+  const p=event.payload;
+  switch(event.event_type){
+    case "order.line.accepted":
+      if(event.entity_type!=="order_line")fail("entity mismatch");
+      shape(p,["order_id","customer_key","sku_id","offer_version_id","quantity","unit","net_minor","currency"]);
+      if(![p.order_id,p.customer_key,p.sku_id,p.offer_version_id].every(id)||!positive(p.quantity)||p.unit!=="each"||!minor(p.net_minor)||BigInt(p.net_minor)<0n||p.currency!=="PHP")fail("invalid order");
+      break;
+    case "sale.line.fulfilled":
+      if(event.entity_type!=="fulfillment_line")fail("entity mismatch");
+      shape(p,["order_line_id","shipment_line_id","quantity","unit","net_minor","currency"]);
+      if(![p.order_line_id,p.shipment_line_id].every(id)||!positive(p.quantity)||p.unit!=="each"||!minor(p.net_minor)||BigInt(p.net_minor)<0n||p.currency!=="PHP")fail("invalid fulfillment");
+      break;
+    case "money.verified":
+      if(event.entity_type!=="money_event")fail("entity mismatch");
+      shape(p,["provider_account_key","provider_effect_id","kind","signed_minor","currency"]);
+      if(![p.provider_account_key,p.provider_effect_id].every(id)||!minor(p.signed_minor)||p.currency!=="PHP"||!["charge","refund"].includes(p.kind)||(p.kind==="charge"?BigInt(p.signed_minor)<=0n:BigInt(p.signed_minor)>=0n))fail("invalid money");
+      break;
+    default: fail("unsupported event");
+  }
+  return true;
+}
