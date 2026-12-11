@@ -250,3 +250,7 @@ All four V3 projects use main → production for future updates; use stable prod
 
 ## 2026-12-12 — Merchandise supplier custody reinspection
 - One applied migration, contextual UI, new rollback suite and four legacy suites passed. Exact supplier custody reinspection accepted against existing obligation; shipment capacity includes prior acceptance and pending shipments; source audit and ACL passed, zero persistent fixtures. See [checkpoint](implementation/supplier-quarantine-reinspection.md). UI 689effb BUILDING at initial observation; authenticated acceptance outstanding. No HQ runtime or other department changes.
+
+
+## 2026-12-12 — Anime structured preliminary supplier negotiation
+- Documentation-first trace and two applied Anime-only migrations; exact multi-episode quotation, revisions/counteroffers, preliminary opposing-party agreement, decline/withdraw/expiry, contextual discussion and actionable Requests UI. Final negotiation and existing inquiry rollback suites passed; zero persisted inquiries/events; RLS/ACL verified. Production ca504d4 READY; comparison UI 3ea3a53 BUILDING at observation. No actual commitment, rights, spending or other-department runtime changes. [Checkpoint](implementation/anime-negotiation.md). Next CMD10/FR-13 verified rights and exact authority/binding, genuine browser/concurrency acceptance; then delivery and media lifecycle. No invented terms or final data population.
