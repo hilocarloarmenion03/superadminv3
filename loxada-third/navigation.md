@@ -1,0 +1,74 @@
+# LOXADA Third — Planning entry point
+Last updated: 2026-12-11.
+
+This folder is the persistent planning reference for the entire Loxada enterprise, not just Headquarters. Read in order:
+0. [Finalized logical BPO v1.0](finalization/README.md) — current controlling design policies, analytical contract and validation.
+1. [CBP.md](CBP.md) — consolidated reviewed business baseline, all 14 account types, enterprise cycles, boundaries, integrity and conceptual information.
+2. [BPO.md](BPO.md) — optimization inventory, role-specific requirements, automation, UI principles, stress scenarios and acceptance direction.
+3. [BPO consolidation v0.3](consolidation/README.md) — current optimized mechanisms, role workflows, first-class warehouse/OLAP/analytics requirements and all 538 scenario assignments.
+4. [Comprehensive BPO Puksaan v0.4](puksaan/README.md) — current review refinements, role/mechanism/BI verdicts and targeted acceptance gates.
+5. [decisions.md](decisions.md) — established direction, proposed decisions, open commercial policies.
+6. [Scenario lab](scenarios/README.md) — 538 scenario-driven BPO cases, role-specific optimizations and acceptance criteria.
+7. [diary.md](diary.md) — checkpoint and continuation instructions.
+
+## Continuation protocol
+Read these files before resuming planning. Do not rely on chat context alone. Keep documents synchronized whenever decisions change; distinguish established requirements from proposed design and open policies. If BPO exposes a missing CBP responsibility, explicitly revise CBP and record why. Do not blindly copy existing code/schema/data. First-pass CBP, broad BPO review, 538 scenario simulations and BPO consolidation v0.3 are documented. Data Warehousing/BI is a first-class academic focus. Comprehensive BPO Puksaan v0.4 completed at logical planning level; 538 primary references structurally verified and 24 targeted composite gates specified. Logical BPO v1.0 is finalized with design-policy defaults and targeted gap walkthrough; next: operational and dimensional data architecture and detailed acceptance-test planning. Then design logical and physical data architecture, backend/frontend/infrastructure, audit existing implementation for reuse, implement and verify. Keep existing production untouched during planning.
+
+This is a clean Next.js/Tailwind/Supabase Auth starter code branch. Its starter does not establish business roles, RLS or business tables. A hosted database must be separately isolated and verified before any application migration. Never connect Third to production for writes; never commit credentials. No cloud database reset or migration implied by branching GitHub.
+
+## Current checkpoint — finalized logical BPO v1.0
+Start with [finalization/README.md](finalization/README.md), then [policies](finalization/policies.md), [analytical contract](finalization/analytics-contract.md) and [validation](finalization/validation.md). Earlier v0.3/v0.4 stage descriptions are historical. Next phase is operational + dimensional data architecture, not further broad exploration. Actual launch values, policy compliance, provider/staffing configuration, schema and QA remain pending. Keep production untouched.
+
+## Data warehouse scenario exploration
+Read [warehouse scenario lab](warehouse-scenarios/README.md) before transactional/dimensional schema design. 100 historical-data cases across all four systems and cross-system integration; price changes, cancellations, adjustments, SCD, source events, fact grain, time roles, ETL and correct OLAP outcomes. BPO v1.0 remains controlling; the lab supplements architecture requirements. No production changes.
+
+## Warehouse integrity consolidation checkpoint
+[Warehouse scenario lab](warehouse-scenarios/README.md) now contains 160 cases: 100 historical and 60 research-derived adversarial cases. Read [research](warehouse-scenarios/research.md), [consolidated controls](warehouse-scenarios/consolidation.md) and [traceability](warehouse-scenarios/traceability.md) before designing operational and dimensional schemas. This supplements finalized BPO v1.0, does not choose infrastructure or change production. Next: logical operational and dimensional architecture with enforceable invariants and source-to-warehouse contracts.
+
+## Digital business process checkpoint
+Read [documentation map](documentation-map.md) for classification and authority. [DBP.md](DBP.md) adds 20 logical digital lifecycle processes and [32 targeted scenarios](digital-processes/scenarios.md), covering account participation, verification/invitation, recovery, security, electronic interactions, privacy and continuity. CBP and finalized BPO v1.0 remain controlling; DBP supplements them. BPO applies to both core and digital processes; BI and integrity have separate canonical references. Next: operational and dimensional architecture, including digital account lifecycle/evidence and permissions. No code/schema/production changes.
+
+## Current checkpoint — SRS v1.0
+Start with [Requirements](requirements/README.md). Consolidated 94 functional requirements (28 shared, 42 role/physical, 24 BI) and 24 nonfunctional requirements, 14 measurable target areas, and crosswalk to all 17 mechanisms, 20 digital processes, 12 integrity controls and 14 roles. Existing scenario libraries remain acceptance inputs. This is a logical requirements baseline, not implementation or executed tests. Next: domain modeling (entities, identities, relationships, state machines, authority, invariants and evidence contracts), then parallel OLTP/dimensional architecture. Actual provider/workload/launch configuration remains pending. Keep production untouched.
+
+## Current checkpoint — domain model v1.0
+Start with [domain model](domain-model/README.md). 12 logical domains, 65 concept groups/cardinalities, 30 lifecycle families, 25 invariants, all 14 role authority scopes, 20 operational-to-warehouse evidence families. SRS and policy baseline remain controlling. Next: parallel logical OLTP and dimensional data architecture, field-level source mappings and test design. No physical schema/provider choice or production changes.
+
+## Academic alignment checkpoint — supplied DW/BI course scope
+Read [academic-scope.md](academic-scope.md) before data architecture. Maps all 10 CLOs, 8 course topics and 11 proposed academic evidence gates to Loxada. Explicitly adds academic deliverables for star/snowflake/galaxy design comparison, SQL, actual ETL and cube queries, connected BI tool demonstration, scorecards, dataset provenance, insights and presentation. Prediction remains core; classification/clustering/association rules are conditional academic extensions, not mandatory production features. Next: prioritize a reproducible vertical DW/BI slice while designing parallel OLTP and dimensional architecture. Existing SRS and commercial policies unchanged; teacher-specific rubric/tool not verified.
+
+## Current checkpoint — data architecture v1.0
+Start with [data architecture](data-architecture/README.md). Logical normalized OLTP relations and constraints, 24 dimension and 42 candidate fact-grain designs, 21 source mapping groups, 11 ROLAP subject models, star/snowflake/galaxy ERDs and isolated SQL proof with 14 observed checks. Academic scope governs. Next: physical architecture/engine, exact DDL/permissions/transaction and event contracts, connected BI tool and vertical implementation design. No production or hosted DB changes.
+
+## Current checkpoint — physical data architecture v1.0
+Read [physical data architecture](physical-data/README.md), especially [authenticity and clean UI](physical-data/authenticity.md). PostgreSQL 17-compatible blueprint (PD01–16), partial retail/warehouse DDL starter and PV01–15 verification gates. User explicitly requires no developer/demo notes in ordinary UI and authentic linked business histories generated via valid operations, with fictional academic data isolated and documented separately. Existing HQ project PostgreSQL 17.11 read-only inventory verified; no isolated project provisioned or PostgreSQL DDL applied. Next: isolated physical implementation and backend/application design, vertical SQL/ETL/OLAP proof. No production changes.
+
+## Next checkpoint — backend architecture and phased population
+User confirmed final population of three years of authentic coherent fictional business activity; minimal authentic test data earlier, permitted start in 2022. See AD16 in [authenticity](physical-data/authenticity.md). Proposed 2022–2024 period remains subject to final demonstration cutoff. Next design backend/application architecture (domain modules, authority, command/query contracts, transactions, workers, integrations, media, error/recovery and analytical query boundaries); review infrastructure and isolated runtime, then implement a complete retail-to-warehouse vertical slice before full expansion. No bulk data generation until final phase; no production changes.
+
+## Current checkpoint — comprehensive backend architecture v1.0
+Start [backend architecture](backend-architecture/README.md): 12 modules, 40 command families, 20 API capability groups, 18 transaction protocols, 16 job families, 10 analytical operators and 12 verification gates. Explicit current authorization, recoverable events/worker, query and BI contracts, U01/AD16, Puksaan. Next: frontend interaction architecture, infrastructure/stack/reuse review and isolated vertical implementation. No runtime/code/database/deployment changes.
+
+## Current checkpoint — comprehensive frontend architecture v1.0
+Read [frontend architecture](frontend-architecture/README.md). Researched performance/loading, naming/IA, ecommerce filters, task workflows, accessibility and BI. 14 role navigation and journey proposals, 12 UX patterns, 18 component contracts, 18 frontend verification gates; all 94 FR/24 NFR referenced at family level. Destination-matching skeletons, actual route readiness and Core Web Vitals, proposed local budgets, one primary workspace, distinct site designs, U01 and AD16. Next: infrastructure/deployment and stack/reuse review, cross-layer Puksaan, isolated implementation. No actual UI, data or deployment changes.
+
+## Current checkpoint — Infrastructure and Deployment Architecture v1.0
+Read [infrastructure](infrastructure/README.md): verified four existing DB inventories (all US East, PG17.11), isolated topology and Singapore candidate, 18 infrastructure contracts, CI/CD, workers/media/security/backup/capacity/cost, 15 verification gates and all 24 NFRs. No provider plan selected or resources provisioned. Next technology stack selection and cross-layer Puksaan, repo reuse assessment and isolated vertical implementation. No production changes.
+
+## Current checkpoint — Technology Stack Selection v1.0
+Read [technology stack](technology-stack/README.md). User confirmed zero incremental software/cloud costs and Singapore where possible. 23 selected components, 10 free-tier constraints, 12 acceptance gates; new isolated free Singapore DB if available and Vercel sin1, full local fallback. No paid R2/Stream/worker or plan upgrade; no quota circumvention. Next comprehensive cross-layer Puksaan and reuse audit, then isolated implementation. No production or resource changes.
+
+## Current checkpoint — Comprehensive Architecture What–Why Puksaan v1.1
+Read [cross-layer review](architecture-puksaan/README.md), then [controlling decisions](architecture-puksaan/decisions.md). 26 findings (19 P0, 7 P1), 11 acceptance gates, six passed synthetic reasoning checks, no runtime tests. Corrections cover scoped identity, classroom boundary, checkout timing, money grain, stock/rights/renewals, report revision, event capture, frontend scope and zero-cost execution. Next read-only actual prior repo reuse audit and isolated implementation; no bulk population or production changes.
+
+## Current checkpoint — Existing Implementation and Reuse Audit v1.0
+[Reuse audit and Singapore migration plan](reuse-audit/README.md): four legacy main trees and Third starter inspected, 30 reuse decisions, 8 region gates. All four existing Supabase orgs Free and databases US East; aggregate 101.23 MB, 70 auth accounts, 38 object records, 16 active cron jobs. Recommend fresh isolated Third Singapore DB first if free slot verified; legacy migration separately authorized, no in-place region switch. Next isolated runtime setup and actual vertical implementation. No production changes.
+
+## Current checkpoint — clean-room HQ v3
+User directed independent clean-room code, no copying previous implementations. New [HQ repository](https://github.com/hilocarloarmenion03/superadminv3) main cleaned (commit 1865a951cf3d4947a7b8d1cf92587e3a84402a76); separate superadminv3DB in Singapore verified. Original `superadmin/third/loxada-third` remains authoritative planning documentation. Three department deployments forthcoming. No new business features/schema/data. Reconcile separate deployment/database topology with earlier monorepo/single-DB assumption before implementation, preserve department scope and genuine DW/BI. Zero-cost constraint remains.
+
+## Current checkpoint — clean-room MangaLightNovel v3
+New [MangaLightNovel repository](https://github.com/lozadatech01/mangalightnovelv3) main cleaned (a9e369597d1505020037aa0e9a126c6975df3c16); separate mangalightnovelv3DB Singapore verified. HQ and MangaLightNovel foundation clean; Anime and Merchandise pending. No business implementation, schema/data or legacy import. Maintain clean-room and zero-cost constraint; resolve four-DB architecture before business implementation.
+
+## Current checkpoint — clean-room Anime v3
+New [Anime repository](https://github.com/hebratech01/animev3) main cleaned (da3d494afa08bafc5dc4dd0eb790f947db46edb1); separate animev3DB Singapore verified. HQ, MangaLightNovel and Anime foundations clean; Merchandise pending. No business implementation, schema/data or legacy import. Maintain clean-room and zero-cost constraint; resolve four-DB architecture before business implementation.

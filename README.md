@@ -13,6 +13,6 @@ Supabase browser and server client adapters are retained as infrastructure only;
 
 The dependency manifest retains the starter's core version declarations; exact dependency pinning, lockfile generation and build/security checks remain the implementation setup gate.
 
-Architecture reference: https://github.com/hilocarloarmenion03/superadmin/tree/third/loxada-third
+Central architecture reference: [V3 handoff](loxada-third/V3-HANDOFF.md) · [Project navigation](loxada-third/navigation.md). The complete planning documentation is preserved under `loxada-third/`.
 
 No business implementation or data population in this cleanup.

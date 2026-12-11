@@ -1,0 +1,25 @@
+# Scenario lab — Enterprise handoffs, round 2
+2026-12-11 | Exploratory additions; not consolidated or implemented. Continues X IDs in enterprise.md. All hypothetical; candidate BPO depends on CBP and applicable open policies.
+
+| ID | Scenario / intent | Candidate BPO | Acceptance condition |
+|---|---|---|---|
+| X21 | A supplier invited to the wrong department | Scope invitation to actual department/role; permit revocation and corrected invitation; never transfer authority implicitly | Wrong invitation cannot grant unintended access |
+| X22 | An invitation is accepted but notification delivery fails | Persist actual acceptance independently; Admin can see authoritative relationship state on return | Notification failure does not undo activation or require reinvitation |
+| X23 | Account holder loses connection while accepting agreement | Retrieve authoritative accepted version and outcome; safely retry same action | Exactly one valid commitment, no ambiguous duplicate acceptance |
+| X24 | Admin goes on leave with open negotiations and exceptions | Allow accountable reassignment among eligible staff; maintain history and authority checks | Outstanding obligations remain owned without transferring unrestricted access |
+| X25 | Staff needs to locate a transaction by supplier name and reference | Scoped record search across linked agreements, deliveries and settlement; avoid global private-data exposure | Correct record reachable from known identifier with proper permissions |
+| X26 | Supplier sends clarification while agreement awaits approval | Keep conversation and proposed edits distinct; notify reviewer of material changes | Pending approval applies only to actual reviewed terms |
+| X27 | A financial authorization covers several separate purchases | Track consumption of authorized amount and permitted scope; prevent overcommitment across orders | Cumulative valid commitments remain within limit |
+| X28 | Buyer or Reader requests correction to contact info after an order | Separate current profile from order snapshot; permit specific authorized fulfillment change | Historical agreed terms and actual delivery destination remain traceable |
+| X29 | User asks to delete account with outstanding refund | Apply access/privacy lifecycle while preserving required transaction evidence and resolution channel | No lost refund obligation; no unrelated data retained without purpose |
+| X30 | Payment provider reports chargeback after fulfillment | Identify disputed payment and affected entitlement/order; independently assess contractual resolution | No automatic deletion of records or unsupported access revocation |
+| X31 | Supplier requests change to payment destination shortly before settlement | Require verified authorized change, independent checks appropriate to risk and audit trail | Payment does not silently use unverified destination |
+| X32 | Supplier and Admin use different timezones for deadline | Store unambiguous agreed time and show local equivalent where necessary | No contradictory release or delivery deadline interpretation |
+| X33 | User navigates away with unsaved terms or catalog edits | Preserve recoverable draft and warn on destructive departure only where necessary | No lost substantial work or accidental public change |
+| X34 | Consumer uses browser back after successful payment | Show confirmed transaction, not stale payable checkout; prevent resubmit creating new obligation | No duplicate charge from navigation |
+| X35 | Multiple notifications refer to same unresolved correction | Group by relevant business record; reflect current required action and mark resolved only on actual resolution | No redundant alert clutter or stale action request |
+| X36 | HQ requests monthly department data but department corrects source records later | Keep reporting cutoff, revisions and reconciliation evidence; propagate authorized corrections | Reports can distinguish original snapshot and corrected figures |
+| X37 | A linked work is renamed in MangaLightNovel after Anime initiative created | Preserve source identifier and historical title context, update display alias where authorized | Initiative and rights evidence remain connected |
+| X38 | A merchandising initiative depends on licensed anime whose agreement ends | Assess manufacturing/sale rights separately from streaming rights; resolve existing commitments | No automatic assumption that streaming expiry cancels or extends merchandise rights |
+| X39 | Payment provider accepts payment but sends unexpected currency or amount | Hold affected fulfillment for reconciliation and authorized remedy; do not equate provider success with matching obligation | No incorrect entitlement, stock release or revenue calculation |
+| X40 | A supplier delivery is accepted but a later defect affects many customers | Trace accepted assets or goods to relevant downstream offers and affected orders/access; coordinate correction and applicable resolution | Affected obligations identifiable without unrelated data exposure |

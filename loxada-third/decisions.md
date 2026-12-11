@@ -1,0 +1,45 @@
+# LOXADA Third — Decisions and open policies
+2026-12-11 | Planning baseline.
+
+## Established direction (user-confirmed or longstanding project requirements)
+- 2026-12-11: user confirmed subject is Data Warehousing/BI; OLAP cubes and analytics are especially important. Treat DW, multidimensional OLAP and four analytics types as first-class business requirements for legitimate analytical roles. See [BI consolidation](consolidation/BI.md). Physical warehouse/operational topology and metric policies remain open.
+- Fully map CBP first; BPO based on CBP; conceptual information requirements may emerge in parallel, physical schema after business validation. Plan first, assess what existing implementation deserves reuse later. No blind carryover.
+- Four systems and 14 account types. Headquarters Executive and Technical Administrator; MangaLightNovel Admin/Author/Publisher/Reader; Anime Admin/Licensor/Production Contractor/Subscriber; Merchandise Admin/Wholesale Supplier/Commission Supplier/Buyer.
+- Anime production contractor receives order and supplies completed anime; internal production is abstracted. Executive may initiate anime adaptation based on MangaLightNovel success; Anime Admin executes acquisition. Same abstraction proposed and adopted as planning baseline for Commission Supplier.
+- Suppliers supply structured content/product information and actual deliverables. Formal delivery should be transactional (Google Classroom analogy); Author initial submission and nonbinding supplier offerings are exceptions; standing agreements can authorize ongoing deliveries. Supplier does not directly publish to consumers.
+- Dept Admin primary human responsibilities: manage accounts, analytics, procurement, content/products. Automate routine processes; physical work and exception responsibilities remain where necessary. Avoid new roles without justified need.
+- No ads, demo labels, gratuitous collections, or unrelated features. Responsive and context-preserving interactions. Actual destination-matching skeletons. What–Why Puksaan questions every individual element and design choice.
+- Production main remains untouched during Third planning. Third starts from cleaned starter, not existing operational code. No schema design/migration application or production data changes yet.
+
+## Proposed decisions from review (validate before affected implementation)
+- Digital and physical publication sales, subscription streaming, physical retail; distinguish rights/offer/order/delivery/acceptance and financial outcomes.
+- Existing 14 roles retained; sensitive authority separation within roles rather than additional account types. Physical operations and exception management are supporting admin responsibilities. External parties do not automatically require accounts.
+- Outsourced printing of original physical publications only if adopted and authorized.
+- Cross-department opportunity/rights clearance before binding commitments; responsible executing department owns transaction, source department supplies evidence, HQ governs.
+- Routine financial authority and exceptional independent assessment; no self-approval; exact thresholds and staff assignment remain open.
+- BI scope limited to genuine decisions; supplier own-work/contract analysis where permitted; consumer personal progress/history only.
+
+## Historical policy register (resolved at logical design level in v1.0; see below)
+| ID | Policy | Decision needed |
+|---|---|---|
+| P01 | Digital purchase granularity | Chapter, volume, title, bundle or permitted combinations; pricing |
+| P02 | Digital entitlement | Permanent contractual, time-limited or agreement-dependent access; expiry treatment |
+| P03 | Physical original publications | Outsourced printing or finished-book procurement only |
+| P04 | Subscription model | Plan count, price, billing period, benefits, renewal, grace, changes, concurrency and free access |
+| P05 | Rights and territories | Target markets, classifications, permitted content, distribution/adaptation/manufacturing scope |
+| P06 | Supplier compensation | Fixed, royalty, share, milestone/advance or negotiated combinations; tax/accounting treatment |
+| P07 | Physical retail | In-stock only/preorders, payment methods (online/COD), delivery coverage, split shipment, fulfillment provider |
+| P08 | Inventory | Reservation timing, valuation, replenishment policy, disposition |
+| P09 | After-sales | Eligibility, timing, cancellations, returns, refunds, replacements and warranty; applicable obligations |
+| P10 | Governance | Budget, delegated authority, approval thresholds, independent reviewer availability |
+| P11 | Identity/privacy | Verification, access restrictions, retention/deletion, appropriate record preservation |
+| P12 | BI | Qualifying events (views, reads, revenue), dimensions, attribution, timezone, retention and measurement targets |
+| P13 | Operations | Backup/recovery objectives, provider capabilities, security and service continuity |
+
+No invented numeric thresholds, supplier rates, prices or contractual terms. Resolve before implementing affected processes, not necessarily before unrelated planning.
+
+## Puksaan v0.4 refinements (proposed until finalization)
+See [review](puksaan/README.md) and [policy gates](puksaan/gaps.md). Supplier catalogs and advanced convenience features are conditional, standing authorization replaces redundant approval, accepted information is reused, and distinct facts/obligations are preserved. All five Admin roles require genuine OLAP and four analytics types, with scoped supplier measures. P10 must establish independent reviewer availability/escalation; P12 must establish qualifying engagement events, grain/aggregation, historical scope, dimensions, coverage, reconciliation, forecast evaluation and metric ownership. No open commercial policies silently adopted.
+
+## Policy resolution v1.0 — 2026-12-11
+The earlier open policy register is historical. All P01–P13 now have logical design defaults or explicit initial-release deferrals in [finalized policies](finalization/policies.md). Actual configurable values, contract/rights, customer terms, privacy/accounting/provider verification and independent reviewer staffing remain launch gates; no actual subscription price selected. [Customer OLAP and analytical contract](finalization/analytics-contract.md) specifies top/bottom ranking with customer scope, measure, period, ties, authorized lookup and no public or supplier customer leaderboard. Do not interpret policy defaults as deployed configuration or verified legal compliance.

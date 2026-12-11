@@ -1,0 +1,29 @@
+# Scenario lab — Enterprise handoffs, round 3
+2026-12-11 | Exploratory candidates, not consolidated or implemented. Continues round 2 IDs. Focus: shared daily interactions, collaboration, high-volume operations, accessibility, navigation and eliminating redundant work. All cases hypothetical.
+
+| ID | Scenario / intent | Candidate BPO | Acceptance condition |
+|---|---|---|---|
+| X41 | Authorized staff switch between accounts for legitimate separate responsibilities | Explicit active account/department/role context; secure session switching, verify action scope on server | No cross-account cart, draft or privilege leakage |
+| X42 | Supplier and Admin want to refer to the same delivery during conversation | Attach authorized record reference with scoped access; current status comes from actual record | No repeated text copying or stale status represented as current |
+| X43 | A staff member opens deep link from notification after signing out | Reauthenticate and return to authorized destination, otherwise explain denied scope | No generic lost-context redirect or authorization bypass |
+| X44 | Two authorized staff attempt to accept same supplier delivery | Use single valid acceptance outcome and conflict feedback; preserve individual assessment evidence | Inventory/rights/financial obligations not duplicated |
+| X45 | Reviewer needs to consult another authorized employee before deciding | Share scoped evidence and request input within same case; distinguish consultation from binding approval | Decision owner and authority remain clear |
+| X46 | Supplier receives an invitation with initial message but asks questions before acceptance | Permit safe pre-acceptance communication where supported and verify identity before granting access | Questions can be addressed without premature active role |
+| X47 | Admin wants to find agreement based on title mentioned in a message | Link conversation to structured business reference and support scoped search | Relevant agreement reachable without searching all chat history |
+| X48 | Participant returns to a workspace after opening another related record | Preserve independent view state and drafts; make back behavior predictable | No unexpected full reload, data loss or cross-record draft reuse |
+| X49 | Participant sees 500 records and needs a specific date range | Server-side scoped filtering, stable sorting and bounded pagination; preserve selected criteria | Correct complete result set with no hidden first-page-only filtering |
+| X50 | Participant wants to select all filtered items for a permitted batch action | Make selection scope explicit, preview count/affected records and revalidate each action | Only intended eligible records changed; no accidental global selection |
+| X51 | A batch operation succeeds for 90 items and fails for ten | Show item-level outcomes, retain successful work and retry only eligible failures | No duplicate successful actions or misleading total success |
+| X52 | Staff wants to export report after applying filters | Generate same authorized scope, definitions and reporting timestamp; verify access at export time | Export agrees with view and excludes unrelated records |
+| X53 | Two department admins use different labels for same shared business measure | Use shared business definition and department-specific applicability; flag unsupported comparison | HQ aggregates compatible values only |
+| X54 | Dashboard has four independent time filters with unclear scope | Use clear global period where appropriate and explicit local overrides only when necessary | User knows which chart or report responds to each selection |
+| X55 | User changes a filter before prior query completes | Cancel or disregard stale responses; show current selection and accurate loading state | Old response cannot overwrite newest results |
+| X56 | User opens a slow page and skeleton resembles another role | Match destination structure, role and viewport; preserve shell and distinguish loading from empty/error | No misleading placeholder sections or layout jump |
+| X57 | User opens transaction details on narrow screen | Prioritize action, amount/scope and status; expose related evidence on demand; accessible layout | No required desktop-only interaction or hidden critical action |
+| X58 | User navigates through application with keyboard or screen reader | Meaningful accessible names, focus management, live status and non-color-only error cues | Core role actions operable and understandable without pointer or color vision |
+| X59 | A routine process requires the same manual confirmation every day | Challenge decision value; automate under standing authority where no new judgment/risk exists | Routine action removed without weakening authorization/evidence |
+| X60 | Supplier asks for record that Admin already holds | Provide scoped self-service access to relevant accepted terms, receipts and settlement information | No unnecessary manual message request or exposure of unrelated records |
+| X61 | User sees several seemingly similar statuses across purchase and supply | Use precise domain-specific meanings, show outstanding action and responsible party | Status labels distinguish receipt, acceptance, payment, release and completion |
+| X62 | A user bookmarks an old link after navigation redesign | Resolve valid record through stable identity and authorized routing; clear unavailable explanation | No broken transaction links or permission bypass |
+| X63 | Admin receives repeated reminders for an already resolved obligation | Derive reminders from current authoritative obligation state; deduplicate and cancel obsolete reminders | No stale action prompts after actual closure |
+| X64 | A design adds dashboard cards with counts that support no decision | Apply What–Why Puksaan to each metric and its audience; remove or relocate unneeded information | Every retained element supports a legitimate action or understanding |

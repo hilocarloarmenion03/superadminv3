@@ -1,0 +1,7 @@
+# Comprehensive Architecture What–Why Puksaan v1.1
+2026-12-11 | Cross-layer review of Third design. Controlling clarification for implementation; no production/runtime changes.
+- [findings.md](findings.md): 26 findings (19 P0, 7 P1), concrete contradictions and corrective decisions.
+- [decisions.md](decisions.md): governing cross-layer resolutions, scope reduction, precise transaction/warehouse/identity/zero-cost rules.
+- [acceptance.md](acceptance.md): 11 executable verification gates, 6 passed pure arithmetic/reasoning assertions (not runtime tests), implementation sequence.
+
+Retain four systems, 14 roles, CBP/DBP/BPO, 94 FR/24 NFR, actual DW/BI, U01 clean UI, AD16 authentic three-year final population and zero cost. Resolve physical starter incompleteness before migration, do not implement 42 fact families as fixed tables or 12 modules as microservices. Initial single isolated PostgreSQL authority and four web compositions, Singapore if free. Full local profile if hosted limits prevent complete academic workflow. No new commercial price/policy, no paid resources, no prior production changes. Business accounting/rights and provider/owner approval remain gates. Proposed navigation labels and subscription elapsed allocation need validation. Actual prior repo reuse audit and isolated build/test are next; no full semantic audit of all historical scenarios or production code performed here.

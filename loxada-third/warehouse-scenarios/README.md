@@ -1,0 +1,32 @@
+# LOXADA Third — Data warehouse scenario lab
+2026-12-11 | 100 synthetic historical-data scenarios | Logical architecture preparation
+User requested purchase/cancellation/price-change scenarios throughout Loxada. This is a distinct analytical scenario inventory, not additional broad BPO cases or a claim of actual data. Read finalized BPO v1.0 and analytics contract first. No actual prices, transactions, contracts or production data represented.
+
+| Scope | Cases |
+|---|---:|
+| [Merchandise](merchandise.md) | 20 |
+| [MangaLightNovel](mangalightnovel.md) | 20 |
+| [Anime](anime.md) | 20 |
+| [Headquarters](headquarters.md) | 20 |
+| [Enterprise integration](enterprise.md) | 20 |
+| Total | 100 |
+
+All IDs read back from GitHub and verified unique. 12 illustrative arithmetic checks evaluated independently: canceled net cash 0, cross-period +500/-500, partial return lifetime 500, shipping-inclusive 700, weighted average unit cost 120, gross margin 160, closing stock 8, accepted 70, unique viewers 3, licensor due 1190, enterprise net 1200, combined success 91/102. These validate arithmetic only, not deployed queries.
+
+## Historical correctness principles
+1. Separate current catalog/offer version from immutable accepted commercial terms. Store original line amount, currency, unit, quantity, discounts and applicable fees/scope at commitment; do not calculate historical revenue from current price. Amendments are authorized versions or adjustments, not silent overwrites.
+2. Distinguish order, payment attempt, confirmed cash, cancellation, fulfillment, refund authorization, actual refund, receipt, acceptance, recognition and other real events. Cancellation before fulfillment is not a negative fulfilled sale; refund of an already fulfilled sale may produce a separately recognized adjustment under approved policy. No fictitious negative revenue from cancellation of an unfulfilled order. Preserve original and reversal/adjustment evidence.
+3. Role-playing dates: order, payment, fulfillment, recognition, adjustment, refund, release, delivery, effective event date, ingestion time and report cutoff are not interchangeable. Use Asia/Manila reporting calendar, half-open intervals. A late-arriving fact is assigned to actual business effective period, not simply load date. Preserve as-published report and corrected restatement where relevant.
+4. Separate transaction/event facts (one actual event), periodic snapshots (balance as of cutoff), and optional accumulating lifecycle snapshots (one declared process entity with milestone dates). Preserve event history when lifecycle snapshots update. Do not count every status transition as a new order. Do not sum stock or subscriber snapshots across dates unless explicitly defining a quantity such as subscriber-days.
+5. Slowly changing dimensions: stable business identity, meaningful effective-dated versions (Type 2 candidate) for historically relevant classification/plan/offer attributes; Type 1 for legitimate simple correction when historical semantics do not need it. Corrections to misrecorded historical facts/attributes retain correction lineage and report revisions. As-was vs current-classification restatement explicitly distinguished. Do not version every contact field or copy unnecessary personal information. Accepted transaction terms remain in historical line evidence regardless of dimension design.
+6. Fact grain and source keys: declare one grain per fact, source system namespace + stable event/business reference, compatible dimensions; separate money, sales, consumption, inventory, supplier and technical facts; aggregate independently before drill-across. Header-level charges allocated once or measured at header grain. Many-to-many classification and rights overlaps must not multiply base totals.
+7. Customer analytics: department-scoped identity, selected measure, actual population, time/filters then rank, ties and authorized drill. Distinguish zero activity from missing feed. No global person deduplication, supplier consumer lists or unnecessary identity disclosure.
+8. ETL/ELT: idempotent source events and replay; late/out-of-order records, unresolved dimension keys and corrections; reconcile source totals and data coverage before publishing. Unknown != zero. Versioned report evidence, access-controlled export, test/production isolation.
+9. Data warehousing must preserve actual economic and operational history without making routine users perform redundant data entry. Capture accepted terms and business events automatically at the operational source; do not require a separate manual warehouse entry workflow.
+10. Cross-midnight engagement candidate for architecture: assign one qualified view/read to actual qualification instant, allocate valid elapsed seconds to actual reporting intervals where reconstructible. Do not double count across midnight. Confirm instrumentability and metric rule/version before implementation. This refines P12, not an unannounced live policy change.
+
+## Architecture handoff
+These cases supplement 538 original BPO scenarios, 24 composite gates and 20 previous analytical/pricing fixture specifications; counts are separate and may overlap semantically. Use each case to derive required operational events, immutable accepted terms, fact grain, dimension history, time role, correction/reconciliation behavior, access and expected query results. Design and test star schemas/subject cubes, measure contracts, ETL mappings and OLAP queries against these fixtures. Avoid adding tables or histories solely because a scenario exists; consolidate by actual grain and purpose. No physical schema, code, database, actual payments or production modifications in this pass. Live warehouse tests remain pending.
+
+## Research and consolidation checkpoint
+The initial 100 cases above are retained. Added [real-world failure research](research.md) (20 technical references, including two incident reports), [60 adversarial failure scenarios](failure-scenarios.md), [12 consolidated controls](consolidation.md), and [traceability](traceability.md) mapping all 160 cases. All 160 IDs checked unique from source files. Use the controls as architecture requirements and test contracts, not 12 mandatory modules. Actual provider, transaction and ingestion implementation, test execution and capacity/launch gates remain pending. Prior cross-midnight engagement convention remains proposed. No commercial policy override or production modification.
