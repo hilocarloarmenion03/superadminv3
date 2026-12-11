@@ -128,3 +128,6 @@ Read [documentation-first gate](implementation/documentation-first.md) and [supp
 
 ## Current checkpoint — P06 fixed-fee compensation
 Read [documentation-first gate](implementation/documentation-first.md) and [fixed-fee checkpoint](implementation/fixed-fee-compensation.md). Exact fixed total with negotiated acceptance allocation implemented across both systems and DW, rollback tests and production builds passed. Complete credit/recovery and remaining P06 semantics, physical/HQ/DW responsibilities and genuine IX02–IX06 acceptance. Hold MangaLightNovel and Anime.
+
+## Current checkpoint — P06 supplier credit application
+Read [documentation-first gate](implementation/documentation-first.md) and [supplier credit checkpoint](implementation/supplier-credit-application.md). Negotiated credit scope, actual note and noncash/advance/cash allocation implemented across both systems and DW; four new and four prior rollback suites passed; production Ready. Next advance recovery and authorized amendment/termination, physical exceptions, HQ responsibilities and DW/OLAP, genuine IX02–IX06. Hold other departments.
