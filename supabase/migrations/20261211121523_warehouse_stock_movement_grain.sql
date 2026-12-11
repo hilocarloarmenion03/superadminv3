@@ -1,0 +1,99 @@
+create table loxada_dw.fact_stock_movement(inbox_id bigint primary key references loxada_dw.inbox(id),source_id bigint not null references loxada_dw.source_registry(source_id),movement_key text not null,sku_sk bigint not null references loxada_dw.dim_sku(sku_sk),day date not null references loxada_dw.dim_date(day),movement_kind text not null check(movement_kind in('receipt','dispatch')),quantity bigint not null check(quantity<>0),source_record_key text not null,unique(source_id,movement_key),check((movement_kind='receipt' and quantity>0) or (movement_kind='dispatch' and quantity<0)));
+alter table loxada_dw.fact_stock_movement enable row level security;
+revoke all on loxada_dw.fact_stock_movement from public,anon,authenticated,service_role;
+CREATE OR REPLACE FUNCTION loxada_dw.stage_event(p_source bigint, p_event jsonb)
+ RETURNS bigint
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'loxada_dw'
+AS $function$
+declare s loxada_dw.source_registry%rowtype; e loxada_dw.inbox%rowtype; result bigint; p jsonb; keys text[]; expected text[]; k text;
+begin
+ select * into strict s from loxada_dw.source_registry where source_id=p_source and enabled for share;
+ if jsonb_typeof(p_event) is distinct from 'object' then raise exception 'invalid envelope'; end if;
+ select array_agg(x order by x) into keys from jsonb_object_keys(p_event) x;
+ expected:=array['contract_version','department','effect_key','entity_id','entity_type','entity_version','environment','event_id','event_type','occurred_at','payload','recorded_at','schema_version','source_namespace'];
+ if keys is distinct from expected or p_event->'contract_version' is distinct from '1'::jsonb or p_event->'schema_version' is distinct from '1'::jsonb or p_event->'entity_version' is distinct from '1'::jsonb then raise exception 'unsupported envelope'; end if;
+ if (p_event->>'source_namespace',p_event->>'environment',p_event->>'department') is distinct from (s.namespace,s.environment,s.department) then raise exception 'source mismatch'; end if;
+ foreach k in array array['event_id','entity_id','effect_key'] loop
+  if jsonb_typeof(p_event->k) is distinct from 'string' or coalesce(p_event->>k,'') !~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$' then raise exception 'invalid event identity'; end if;
+ end loop;
+ foreach k in array array['occurred_at','recorded_at'] loop
+  if jsonb_typeof(p_event->k) is distinct from 'string' or coalesce(p_event->>k,'') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z$' then raise exception 'invalid UTC event time'; end if;
+  if to_char((p_event->>k)::timestamptz at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') <> p_event->>k then raise exception 'invalid date'; end if;
+ end loop;
+ if (p_event->>'occurred_at')::timestamptz>(p_event->>'recorded_at')::timestamptz then raise exception 'invalid time order'; end if;
+ p:=p_event->'payload';
+ if jsonb_typeof(p) is distinct from 'object' then raise exception 'invalid payload'; end if;
+ select array_agg(x order by x) into keys from jsonb_object_keys(p) x;
+ case p_event->>'event_type'
+ when 'order.line.accepted' then
+  expected:=array['currency','customer_key','net_minor','offer_version_id','order_id','quantity','sku_id','unit'];
+  if p_event->>'entity_type' is distinct from 'order_line' then raise exception 'wrong entity'; end if;
+ when 'sale.line.fulfilled' then
+  expected:=array['currency','net_minor','order_line_id','quantity','shipment_line_id','unit'];
+  if p_event->>'entity_type' is distinct from 'fulfillment_line' or p->>'shipment_line_id' is distinct from p_event->>'entity_id' then raise exception 'wrong entity'; end if;
+ when 'money.verified' then
+  expected:=array['currency','kind','provider_account_key','provider_effect_id','signed_minor'];
+  if p_event->>'entity_type' is distinct from 'money_event' or p->>'kind' is distinct from 'charge' then raise exception 'unsupported money event'; end if;
+ when 'stock.movement.recorded' then
+  expected:=array['currency','movement_kind','quantity','sku_id','source_record_key','unit'];
+  if p_event->>'entity_type' is distinct from 'stock_movement' or coalesce(p->>'movement_kind','') not in ('receipt','dispatch') then raise exception 'invalid stock movement';end if;
+ else raise exception 'unknown event type';
+ end case;
+ if keys is distinct from expected or p->>'currency' is distinct from 'PHP' then raise exception 'invalid payload scope'; end if;
+ foreach k in array expected loop
+  if jsonb_typeof(p->k) is distinct from 'string' then raise exception 'payload field must be string'; end if;
+  if k='quantity' and p_event->>'event_type'='stock.movement.recorded' then
+   if (p->>k) !~ '^-?[1-9][0-9]{0,18}$' or ((p->>k)::bigint>0) is distinct from (p->>'movement_kind'='receipt') then raise exception 'invalid stock delta';end if;
+  elsif k in ('quantity','net_minor','signed_minor') then
+   if (p->>k) !~ '^(0|[1-9][0-9]{0,18})$' then raise exception 'invalid integer'; end if;
+   if (p->>k)::bigint<0 or (k<>'net_minor' and (p->>k)::bigint=0) then raise exception 'invalid amount or quantity'; end if;
+  elsif k='unit' then if p->>k<>'each' then raise exception 'invalid unit'; end if;
+  elsif k not in ('currency','kind','movement_kind') and (p->>k) !~ '^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$' then raise exception 'invalid payload identity';
+  end if;
+ end loop;
+ insert into loxada_dw.inbox(source_id,event_id,effect_key,event_type,envelope)
+ values(p_source,p_event->>'event_id',p_event->>'effect_key',p_event->>'event_type',p_event)
+ on conflict(source_id,event_id) do nothing returning id into result;
+ if result is not null then return result; end if;
+ select * into strict e from loxada_dw.inbox where source_id=p_source and event_id=p_event->>'event_id' for update;
+ if e.envelope is distinct from p_event then raise exception 'conflicting event replay'; end if;
+ return e.id;
+end $function$;
+CREATE OR REPLACE FUNCTION loxada_dw.apply_event(p_id bigint)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'loxada_dw'
+AS $function$
+declare e loxada_dw.inbox%rowtype; p jsonb; d date; ck bigint; sk bigint; ok bigint; line loxada_dw.fact_order_line%rowtype;
+begin
+ select * into strict e from loxada_dw.inbox where id=p_id for update;
+ if e.applied_at is not null then return false; end if;
+ p:=e.envelope->'payload';
+ d:=((e.envelope->>'occurred_at')::timestamptz at time zone 'Asia/Manila')::date;
+ insert into loxada_dw.dim_date values(d,extract(year from d),extract(quarter from d),extract(month from d)) on conflict(day) do nothing;
+ case e.event_type
+ when 'order.line.accepted' then
+  insert into loxada_dw.dim_customer(source_id,customer_key) values(e.source_id,p->>'customer_key') on conflict do nothing;
+  select customer_sk into strict ck from loxada_dw.dim_customer where source_id=e.source_id and customer_key=p->>'customer_key';
+  insert into loxada_dw.dim_sku(source_id,sku_key) values(e.source_id,p->>'sku_id') on conflict do nothing;
+  select sku_sk into strict sk from loxada_dw.dim_sku where source_id=e.source_id and sku_key=p->>'sku_id';
+  insert into loxada_dw.dim_offer(source_id,offer_key,sku_sk) values(e.source_id,p->>'offer_version_id',sk) on conflict do nothing;
+  select offer_sk into strict ok from loxada_dw.dim_offer where source_id=e.source_id and offer_key=p->>'offer_version_id' and sku_sk=sk;
+  insert into loxada_dw.fact_order_line values(e.id,e.source_id,e.envelope->>'entity_id',p->>'order_id',d,ck,sk,ok,(p->>'quantity')::bigint,(p->>'net_minor')::bigint,'PHP');
+ when 'sale.line.fulfilled' then
+  select * into line from loxada_dw.fact_order_line where source_id=e.source_id and order_line_key=p->>'order_line_id';
+  if not found then raise exception 'order dependency not applied' using errcode='55000'; end if;
+  if (line.quantity,line.net_minor) is distinct from ((p->>'quantity')::bigint,(p->>'net_minor')::bigint) or d<line.day then raise exception 'fulfillment mismatch'; end if;
+  insert into loxada_dw.fact_fulfilled_sale values(e.id,e.source_id,p->>'shipment_line_id',line.inbox_id,d,line.customer_sk,line.sku_sk,line.offer_sk,line.quantity,line.net_minor,'PHP');
+ when 'money.verified' then
+  insert into loxada_dw.fact_money values(e.id,e.source_id,e.envelope->>'entity_id',p->>'provider_account_key',p->>'provider_effect_id',d,p->>'kind',(p->>'signed_minor')::bigint,'PHP');
+ when 'stock.movement.recorded' then
+  insert into loxada_dw.dim_sku(source_id,sku_key) values(e.source_id,p->>'sku_id') on conflict do nothing;
+  select sku_sk into strict sk from loxada_dw.dim_sku where source_id=e.source_id and sku_key=p->>'sku_id';
+  insert into loxada_dw.fact_stock_movement(inbox_id,source_id,movement_key,sku_sk,day,movement_kind,quantity,source_record_key) values(e.id,e.source_id,e.envelope->>'entity_id',sk,d,p->>'movement_kind',(p->>'quantity')::bigint,p->>'source_record_key');
+ else raise exception 'unknown event';
+ end case;
+ update loxada_dw.inbox set applied_at=now() where id=e.id;
+ return true;
+end $function$;;
