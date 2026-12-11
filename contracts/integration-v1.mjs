@@ -33,7 +33,7 @@ export function validateEvent(event, expected) {
     case "stock.movement.recorded":
       if(event.entity_type!=="stock_movement")fail("entity mismatch");
       shape(p,["currency","movement_kind","quantity","sku_id","source_record_key","unit"]);
-      if(!id(p.sku_id)||!id(p.source_record_key)||!minor(p.quantity)||p.unit!=="each"||p.currency!=="PHP"||!["receipt","dispatch","return"].includes(p.movement_kind)||(p.movement_kind!=="dispatch"?BigInt(p.quantity)<=0n:BigInt(p.quantity)>=0n))fail("invalid stock movement");
+      if(!id(p.sku_id)||!id(p.source_record_key)||!minor(p.quantity)||p.unit!=="each"||p.currency!=="PHP"||!["receipt","dispatch","return","count_loss"].includes(p.movement_kind)||(["receipt","return"].includes(p.movement_kind)?BigInt(p.quantity)<=0n:BigInt(p.quantity)>=0n))fail("invalid stock movement");
       break;
     case "supplier.payable.recognized":
       if(event.entity_type!=="supplier_payable")fail("entity mismatch");
