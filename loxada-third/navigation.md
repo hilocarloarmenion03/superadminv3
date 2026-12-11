@@ -108,3 +108,7 @@ Read [second documentation-to-implementation review](implementation/documentatio
 
 ## Current checkpoint — second review corrections
 Read [documentation-first gate](implementation/documentation-first.md), [second review](implementation/documentation-alignment-review-02.md) and [corrections checkpoint](implementation/second-review-corrections.md). B12/B14/B15/B19 corrected in part, latest Merchandise production Ready, remaining acceptance and business process gaps open. Continue P09/P10 and P06/P08 alignment, HQ initiatives/technical responsibilities and BI; do not advance to MangaLightNovel.
+
+
+## Current checkpoint — customer terms, remedies and inventory
+Read [documentation-first gate](implementation/documentation-first.md), [second review](implementation/documentation-alignment-review-02.md), [latest alignment checkpoint](implementation/customer-remedy-inventory-alignment.md). B13/B16/B17 partial corrections deployed; B10/P06 compensation is next, then remaining physical exceptions, HQ core responsibilities and complete DW/OLAP, genuine acceptance. New checkout requires actual Executive-approved customer terms delivered to Merchandise. No invented approval or historical population; do not advance to MangaLightNovel.

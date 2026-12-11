@@ -208,3 +208,7 @@ All four V3 projects use main → production for future updates; use stable prod
 
 ## 2026-12-12 — Second review alignment implementation
 - Four tracked Merchandise migrations, exact pick/pack before dispatch, versioned Buyer-acknowledged nonfinancial case resolution, reviewed published-media release gate and exact offer withdrawal, actionable queue improvements. Six final-version regression suites plus new media readiness passed; prior eight pre-media regression runs passed. Latest Merchandise production main 12e5fec Ready. No persistent data or real money, genuine browser/asset upload and integrated acceptance pending. See [implementation checkpoint](implementation/second-review-corrections.md). HQ runtime and other departments unchanged; remaining B01–36 alignment work documented.
+
+
+## 2026-12-12 — Customer terms, physical remedies and inventory alignment
+- Nine tracked migrations (5 Merchandise, 4 HQ), versioned customer terms separate from spending authority, verified count loss and exact stock/cost conservation, same-SKU return replacement and post-shortfall recovery, three additional stock OLAP measures. Both production main business builds Ready; rollback regressions passed with limitations. Zero persistent orders/terms/commitments/budget; no actual money or signed browser acceptance. Supplier compensation inspected but not changed; HQ initiative/technical lifecycle and full BI still open. See [checkpoint](implementation/customer-remedy-inventory-alignment.md).
