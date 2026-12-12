@@ -133,7 +133,7 @@ begin
   or not(v ?& array['commitment_id','hold_id','original_hash','supplier_id','original_minor','surviving_minor','release_minor','currency','accepted','remaining','delivery_history','reason','proposer'])
   or p->>'evidence_hash' is distinct from encode(sha256(convert_to(v::text,'UTF8')),'hex')
   or coalesce(length(btrim(v->>'reason')),0) not between 1 and 4000
-  or (v->>'proposer')::uuid is not distinct from (p->>'accepted_by')::uuid
+  or v->>'proposer' is null or (v->>'proposer')::uuid is not distinct from (p->>'accepted_by')::uuid
   or v->>'currency' is distinct from 'PHP'
   or jsonb_typeof(v->'accepted') is distinct from 'array'
   or jsonb_typeof(v->'remaining') is distinct from 'array'
@@ -152,7 +152,7 @@ begin
   or i.currency is distinct from v->>'currency'
   or i.payload->>'method' is distinct from 'per_accepted_episode'
   or i.payload#>>'{payment_schedule,trigger}' is distinct from 'each_accepted'
-  or exists(select 1 from jsonb_array_elements(i.payload#>'{payment_schedule,advance_by_line}') x where x<>'0'::jsonb) then
+  or exists(select 1 from jsonb_array_elements(i.payload#>'{payment_schedule,advance_by_line}') x where (x#>>'{}')::numeric<>0) then
   raise exception 'Anime termination outside eligible original commitment';end if;
  line_count:=jsonb_array_length(i.payload->'lines');
  if jsonb_array_length(v->'accepted')+jsonb_array_length(v->'remaining')<>line_count then
@@ -228,7 +228,7 @@ end $$;
 create function loxada_hq.record_anime_termination_outcome(p jsonb,v jsonb) returns void
 language plpgsql set search_path=pg_catalog as $$
 declare r loxada_hq.anime_termination_request;h loxada_hq.anime_authority_hold;i loxada_hq.anime_acquisition_intent;
- bid uuid;outcome text;at_time timestamptz;ev jsonb;released bigint;surviving bigint;
+ bid uuid;v_outcome text;at_time timestamptz;ev jsonb;released bigint;surviving bigint;
 begin
  select hold_id into strict bid from loxada_hq.anime_termination_request where id=(p->>'termination_id')::uuid;
  select budget_id into strict bid from loxada_hq.anime_authority_hold where id=(select hold_id from loxada_hq.anime_termination_request where id=(p->>'termination_id')::uuid);
@@ -238,13 +238,13 @@ begin
   or (v->>'termination_id',v->>'decision_id',v->>'evidence_hash') is distinct from
      (r.id::text,r.decision_id::text,r.request_payload->>'evidence_hash') then
   raise exception 'Anime termination decision receipt mismatch';end if;
- outcome:=v->>'outcome';at_time:=(v->>'decided_at')::timestamptz;
+ v_outcome:=v->>'outcome';at_time:=(v->>'decided_at')::timestamptz;
  if at_time is null or at_time<r.decided_at or at_time>clock_timestamp()+interval '15 seconds'
-  or not((r.decision='approve' and (outcome='stale' or (outcome='effective' and at_time<=r.expires_at)))
-    or (r.decision='decline' and outcome='declined')) then
+  or not((r.decision='approve' and (outcome='stale' or (v_outcome='effective' and at_time<=r.expires_at)))
+    or (r.decision='decline' and v_outcome='declined')) then
   raise exception 'Anime termination outcome invalid';end if;
- if r.outcome is not null then if (r.outcome,r.outcome_at) is distinct from (outcome,at_time) then raise exception 'Anime termination outcome conflict';end if;return;end if;
- if outcome='effective' then
+ if r.outcome is not null then if (r.outcome,r.outcome_at) is distinct from (v_outcome,at_time) then raise exception 'Anime termination outcome conflict';end if;return;end if;
+ if v_outcome='effective' then
   select * into strict h from loxada_hq.anime_authority_hold where id=r.hold_id for update;
   select * into strict i from loxada_hq.anime_acquisition_intent where id=h.intent_id;
   ev:=r.request_payload->'evidence';released:=(ev->>'release_minor')::bigint;surviving:=(ev->>'surviving_minor')::bigint;
@@ -255,7 +255,7 @@ begin
   insert into loxada_hq.anime_exposure_release(request_id,hold_id,original_minor,surviving_minor,released_minor,source_effective_at)
    values(r.id,h.id,h.amount_minor,surviving,released,at_time);
  end if;
- update loxada_hq.anime_termination_request set outcome=record_anime_termination_outcome.outcome,outcome_at=at_time where id=r.id;
+ update loxada_hq.anime_termination_request set outcome=v_outcome,outcome_at=at_time where id=r.id;
 end $$;
 
 create function public.hq_anime_exceptional_command(p_action text,p_data jsonb) returns uuid
