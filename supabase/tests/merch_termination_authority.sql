@@ -1,7 +1,7 @@
 -- Rollback-only local handlers; no real Executive approval or signed network exchange.
 begin;
 do $test$
-declare a uuid;ta uuid;b uuid:=gen_random_uuid();sup uuid:=gen_random_uuid();sku uuid:=gen_random_uuid();c uuid:=gen_random_uuid();i uuid;h uuid;q jsonb;p jsonb;k uuid:=gen_random_uuid();resp jsonb;hash text;decision jsonb;outcome jsonb;denied boolean;expiry timestamptz:=clock_timestamp()+interval '1 hour';
+declare a uuid;ta uuid;b uuid:=gen_random_uuid();sup uuid:=gen_random_uuid();sku uuid:=gen_random_uuid();c uuid:=gen_random_uuid();i uuid;h uuid;q jsonb;p jsonb;k uuid:=gen_random_uuid();resp jsonb;hash text;decision jsonb;outcome jsonb;denied boolean;new_i uuid;new_h uuid;sid bigint;common jsonb;event jsonb;pk text;stamp timestamptz:=clock_timestamp();expiry timestamptz:=clock_timestamp()+interval '1 hour';
 begin
  select id into strict a from loxada_hq.account where active and role='executive';
  select id into strict ta from loxada_hq.account where active and role='technical_administrator';
@@ -18,10 +18,26 @@ begin
  denied:=false;begin perform loxada_hq.decide_merch_termination(ta,'approve_termination',jsonb_build_object('id',k,'evidence_hash',hash,'evidence','Rollback test','expires_at',expiry));exception when insufficient_privilege then denied:=true;end;if not denied then raise exception 'TA approved';end if;
  perform loxada_hq.decide_merch_termination(a,'approve_termination',jsonb_build_object('id',k,'evidence_hash',hash,'evidence','Rollback exact executive scope','expires_at',expiry));
  select payload into strict decision from loxada_link.job where operation='authority.termination_decision' and effect_key=k::text;
+ if (select available_minor from loxada_hq.budget_exposure where id=b)<>0 then raise exception 'released before verified outcome';end if;
  outcome:=jsonb_build_object('status','accepted','request_id',k,'request_hash',hash,'outcome','terminated','outcome_at',clock_timestamp());
+ denied:=false;begin perform loxada_hq.record_merch_termination_outcome(decision||jsonb_build_object('evidence','Changed evidence'),outcome);exception when raise_exception then denied:=true;end;if not denied then raise exception 'changed decision accepted';end if;
  perform loxada_hq.record_merch_termination_outcome(decision,outcome);
  perform loxada_hq.record_merch_termination_outcome(decision,outcome);
- if not exists(select 1 from loxada_hq.merch_termination_request r where r.id=k and r.outcome='terminated') or (select bound_minor from loxada_hq.budget_exposure where id=b)<>1000000 then raise exception 'outcome or conservative exposure mismatch';end if;
+ if not exists(select 1 from loxada_hq.merch_termination_request r where r.id=k and r.outcome='terminated') or (select bound_minor from loxada_hq.budget_exposure where id=b)<>700000 or (select available_minor from loxada_hq.budget_exposure where id=b)<>300000 or (select original_bound_minor from loxada_hq.budget_exposure where id=b)<>1000000 or (select amount_minor from loxada_hq.authority_hold where id=h)<>1000000 or (select count(*) from loxada_hq.merch_exposure_release where hold_id=h and released_minor=300000 and surviving_minor=700000)<>1 then raise exception 'exact exposure mismatch';end if;
+ select source_id into strict sid from loxada_dw.source_registry where namespace='merch-v3-classroom' and enabled;
+ common:=jsonb_build_object('contract_version',1,'schema_version',1,'source_namespace','merch-v3-classroom','environment','classroom','department','merchandise','entity_version',1,'occurred_at',to_char(stamp at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),'recorded_at',to_char(stamp at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'),'event_type','supplier.payable.recognized','entity_type','supplier_payable');
+ pk:=gen_random_uuid()::text;
+ event:=common||jsonb_build_object('event_id',gen_random_uuid()::text,'entity_id',pk,'effect_key','payable:'||pk,'payload',jsonb_build_object('amount_minor','700000','commitment_key',c::text,'currency','PHP','due_on',((stamp at time zone 'Asia/Manila')::date+15)::text,'receipt_key',gen_random_uuid()::text,'supplier_key',sup::text));
+ perform loxada_dw.apply_event(loxada_dw.stage_event(sid,event));
+ pk:=gen_random_uuid()::text;event:=event||jsonb_build_object('event_id',gen_random_uuid()::text,'entity_id',pk,'effect_key','payable:'||pk,'payload',(event->'payload')||jsonb_build_object('amount_minor','1','receipt_key',gen_random_uuid()::text));
+ denied:=false;begin perform loxada_dw.apply_event(loxada_dw.stage_event(sid,event));exception when raise_exception then if sqlerrm='payable exceeds reconciled termination scope' then denied:=true;else raise;end if;end;if not denied then raise exception 'late excess payable accepted';end if;
+ q:=q||jsonb_build_object('intent_id',gen_random_uuid(),'quantity','31');
+ new_i:=(loxada_link.receive_intent('merch-v3-classroom',q)->>'hq_intent_id')::uuid;
+ denied:=false;begin perform loxada_hq.reserve_procurement(a,b,new_i,'rollback:'||new_i,expiry);exception when raise_exception then if sqlerrm='insufficient budget' then denied:=true;else raise;end if;end;if not denied then raise exception 'over budget accepted';end if;
+ q:=q||jsonb_build_object('intent_id',gen_random_uuid(),'quantity','30');
+ new_i:=(loxada_link.receive_intent('merch-v3-classroom',q)->>'hq_intent_id')::uuid;
+ new_h:=loxada_hq.reserve_procurement(a,b,new_i,'rollback:'||new_i,expiry);
+ if (select available_minor from loxada_hq.budget_exposure where id=b)<>0 or (select reserved_minor from loxada_hq.budget_exposure where id=b)<>300000 then raise exception 'released capacity not correctly reused';end if;
 end $test$;
-select 'passed: exact termination request, wrong peer/amount/role denied, decision and outcome replay, original budget exposure retained' result;
+select 'passed: exact termination request, wrong peer/amount/role denied, decision and outcome replay, exact release, original authority retained, late payable cap and budget reuse' result;
 rollback;
