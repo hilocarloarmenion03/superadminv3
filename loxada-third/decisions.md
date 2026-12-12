@@ -64,3 +64,7 @@ Initial prospective amendment path is a separately negotiated and authorized rep
 
 ## 2026-12-12 — Reviewed merchandise variant readiness
 FR-ME05/06, FR-16/17 and DA10: require current reviewed specs; explicit sized variant requires actual reviewed measurements before offering. Incomplete correction holds future sales without altering historic obligations. Size comparison uses exact reviewed records, no invented values. Guest browsing remains gated by approved classroom boundary; do not grant anonymous fictional commerce access. [Checkpoint](implementation/catalog-readiness.md).
+
+
+## 2026-12-12 — Anime bounded termination and distinct completion
+Under owner core-first directive and FR-28/P06/P10, initial Anime termination path is mutual exact remaining unaccepted episode scope for per-accepted-episode, each-accepted, zero-advance agreement with no pending delivery/open supplier concern, requiring current signed HQ decision. Existing accepted rights and earned obligations survive, original gross retained until separately verified HQ exposure release. Supply/financial completion is distinct from formal closure after recorded rights windows expire; normal per-line advance is fully allocated within negotiated gross, no universal return right inferred. General amendments/advance-bearing termination/adjustments remain open. See [checkpoint](implementation/anime-contract-lifecycle.md).
