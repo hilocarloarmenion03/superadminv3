@@ -180,3 +180,6 @@ See [core business cycle checkpoint](implementation/core-business-cycle.md). Con
 
 ## Current Merchandise checkpoint — connected core after-sales cycle
 See [core after-sales checkpoint](implementation/core-after-sales-cycle.md). Normal acquisition/sale and inspected return/replacement with buyer closure locally verified; direct case closure guarded. Next replenishment and BI/DW/OLAP/four analytics, then genuine signed/authenticated acceptance. Refund reviewer coverage, guest boundary, latest UI and remaining acceptance gates open.
+
+## Current Merchandise checkpoint — replenishment decision circulation
+See [replenishment checkpoint](implementation/replenishment-decision-circulation.md). FR-PH06/CMD32 nonbinding recommendations and human decisions linked to existing quotation negotiation, rollback verification passed. Next documented FR-BI/P12 data warehouse, OLAP, four analytics and decision outcome evaluation, then integrated authenticated acceptance. Reviewer, guest boundary and latest UI deployment remain open.
