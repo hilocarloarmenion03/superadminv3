@@ -53,3 +53,9 @@ No paid resources, new commercial terms, fabricated business history, or real fi
 - Live signed HTTPS ping succeeded in both directions. Anime→HQ: HQ receipt accepted and Anime outbox done/accepted. HQ→Anime: Anime receipt accepted and HQ outbox done/accepted. Both cron jobs are active and successful.
 - The Anime worker uses private pgsql-http + pg_cron; no pg_net or service-role key. Its transaction-control fix uses first-statement search_path pinning because procedure SET clauses prohibit COMMIT.
 - Ping proves transport only. No signed acquisition business event, HQ budget hold/grant, terminal settlement, refund or commercial payment has been executed. Actual supplier terms, rights evidence and approved budget are required for that acceptance.
+
+## 2026-12-12 — Anime regression refresh and remaining HQ exceptions
+- 26 of 27 tracked Anime rollback SQL suites passed after refreshing peer-capability assumptions and private fixture role handling. The standalone supplier-compensation suite was blocked by connector safety checks; the full supplier acceptance regression passed.
+- Actual signed HTTPS pings completed in both directions and both workers/cron schedules are operational. No business event or financial transaction was sent.
+- Anime exceptional refund authority and termination decision authority remain separate HQ dependencies (issues #2 and #3). The Anime termination command continues to fail closed while its HQ counterpart is absent.
+- All live Anime business tables remain empty; no fictional commercial records or prices were inserted.
