@@ -165,3 +165,6 @@ See [checkout checkpoint](implementation/current-cart-review.md). Exact current-
 
 ## Current Merchandise checkpoint — buyer variant detail
 See [buyer variant checkpoint](implementation/buyer-variant-detail.md). Exact combination identity, reviewed specifications and focused buyer detail implemented; rollback evidence passed. Next order history/receipts and remaining buyer/fulfillment/after-sales, BI and genuine acceptance. Merchandise first; other owners separate.
+
+## Current Merchandise checkpoint — buyer order history and receipts
+See [order history checkpoint](implementation/buyer-order-history-receipts.md). Accepted metadata snapshot and confirmed classroom receipt, scoped cursor history and detail implemented; rollback verification passed. Latest frontend deployment and genuine acceptance pending. Next catalog readiness/public discovery, fulfillment/after-sales, compensation exceptions, BI and integrated acceptance. Merchandise first.

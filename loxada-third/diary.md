@@ -303,3 +303,6 @@ All four V3 projects use main → production for future updates; use stable prod
 
 ## 2026-12-12 — Merchandise buyer variant detail
 - Three tracked migrations; exact product/variant/size identity, reviewed versioned specifications, role-scoped detail, same-SKU search and filters, contextual buyer gallery/selection/cart, admin editor and destination skeleton. Expanded rollback test and four earlier suites passed; RLS/ACL and zero retained fixtures checked. Latest UI deployment not observed initially. [Checkpoint](implementation/buyer-variant-detail.md). Public discovery, structured chart/readiness, order history/fulfillment/after-sales, BI and genuine acceptance open. Other department runtime unchanged.
+
+## 2026-12-12 — Merchandise buyer order history and receipts
+- Two tracked migrations; immutable accepted item metadata, scoped 25-record cursor history and detail, verified original classroom receipt and separate confirmed refunds, actual shipment timestamps and focused buyer UI. Expanded rollback regression and four prior suites passed; direct access denied and zero retained fixtures. Latest UI not observed deployed (latest READY 4b8948a). [Checkpoint](implementation/buyer-order-history-receipts.md). Six grouped stages identified, first implemented with acceptance pending; five major remaining groups. No other department runtime changes.
