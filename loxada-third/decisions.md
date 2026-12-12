@@ -58,3 +58,6 @@ Initial supported P10/FR-28 path cancels remaining accepted-unit supply only wit
 
 ## 2026-12-12 — Exact terminated commitment exposure release
 Supersedes previous conservative exposure retention only for verified bounded Merchandise termination. Separate immutable release evidence; original hold unchanged; surviving gross remains consumed; manual and standing reservation share locked net exposure. No release on approval, timeout, stale/declined or uncertain outcome. No new financial effect or commercial term. [Evidence](implementation/termination-exposure-reconciliation.md).
+
+## 2026-12-12 — Linked replacement agreement
+Initial prospective amendment path is a separately negotiated and authorized replacement after effective bounded termination, same supplier/SKU, explicit predecessor lineage and reconciled original exposure before new authority. No atomic in-place amendment or guarantee of replacement; original termination and earned obligations survive. No automatic standing authority, one active replacement authorization per predecessor. [Evidence](implementation/linked-supplier-replacement.md).

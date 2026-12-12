@@ -156,3 +156,6 @@ See [supplier termination checkpoint](implementation/supplier-termination.md). E
 
 ## Current Merchandise checkpoint — termination exposure reconciliation
 See [termination exposure checkpoint](implementation/termination-exposure-reconciliation.md). Bounded authorized termination releases exact unused exposure after verified outcome; original authority retained. Next contract amendments/other compensation cases, customer/fulfillment/after-sales, BI and genuine acceptance. Merchandise first; other owners separate.
+
+## Current Merchandise checkpoint — linked supplier replacement
+See [linked replacement checkpoint](implementation/linked-supplier-replacement.md). Prospective replacement after authorized termination supports new negotiated scope under fresh authority, preserving original obligations. Remaining contract edge cases explicit; prioritize buyer, fulfillment, after-sales, BI and genuine acceptance. Merchandise first, HQ dependencies only.
