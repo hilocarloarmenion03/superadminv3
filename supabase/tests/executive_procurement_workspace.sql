@@ -1,6 +1,6 @@
 begin;
 do $$
-declare a record;t record;rid uuid:=gen_random_uuid();sku uuid:=gen_random_uuid();bid uuid:=gen_random_uuid();iid uuid;hold uuid;key uuid:=gen_random_uuid();hash text:=repeat('a',64);failed boolean:=false;
+declare a record;t record;rid uuid:=gen_random_uuid();sku uuid:=gen_random_uuid();bid uuid:=gen_random_uuid();iid uuid;hold uuid;key uuid:=gen_random_uuid();hash text:=repeat('a',64);failed boolean:=false;w jsonb;
 begin
  select ac.id,ac.auth_id,ss.id sid into strict a from loxada_hq.account ac join lateral (select id from auth.sessions where user_id=ac.auth_id and created_at>=ac.session_valid_after and (not_after is null or not_after>now()) order by created_at desc limit 1) ss on true where ac.role='executive';
  select ac.id,ac.auth_id,ss.id sid into strict t from loxada_hq.account ac join lateral (select id from auth.sessions where user_id=ac.auth_id and created_at>=ac.session_valid_after and (not_after is null or not_after>now()) order by created_at desc limit 1) ss on true where ac.role='technical_administrator';
@@ -14,7 +14,9 @@ begin
  if public.hq_procurement_command('authorize_intent',jsonb_build_object('key',key,'id',iid,'budget_id',bid,'evidence_hash',hash,'version',1,'expires_at',now()+interval '1 day'))<>hold then raise exception 'grant replay';end if;
  if not exists(select 1 from loxada_hq.budget_exposure where id=bid and reserved_minor=50000 and available_minor=50000) then raise exception 'exposure';end if;
  if not exists(select 1 from loxada_link.job where operation='authority.grant' and payload->>'hold_id'=hold::text) then raise exception 'grant not queued';end if;
- if not exists(select 1 from jsonb_array_elements(public.hq_procurement_workspace()->'requests') x where x->>'id'=iid::text and x->>'state'='reserved') then raise exception 'grant not visible';end if;
+ w:=public.hq_procurement_workspace();
+ if jsonb_typeof(w->'termination_requests') is distinct from 'array' or jsonb_typeof(w->'standing_policies') is distinct from 'array' or jsonb_typeof(w->'budgets') is distinct from 'array' or jsonb_typeof(w->'requests') is distinct from 'array' then raise exception 'workspace collection projection';end if;
+ if not exists(select 1 from jsonb_array_elements(w->'requests') x where x->>'id'=iid::text and x->>'state'='reserved') then raise exception 'grant not visible';end if;
 end$$;
 select 'passed: Executive-only workspace, budget, exact hold replay and grant queue' result;
 rollback;
