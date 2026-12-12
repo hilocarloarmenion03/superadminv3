@@ -1,16 +1,19 @@
 begin;
 do $$
-declare a uuid;au uuid;sid uuid:=gen_random_uuid();bid uuid:=gen_random_uuid();mbid uuid:=gen_random_uuid();k uuid:=gen_random_uuid();p jsonb;line jsonb;i uuid;i2 uuid;hold_id uuid;hold2 uuid;grant_payload jsonb;term jsonb;r jsonb;expiry timestamptz;source_id uuid:=gen_random_uuid();source2 uuid:=gen_random_uuid();
+declare cancel_source uuid:=gen_random_uuid(); cancel_i uuid; cancel_result jsonb; a uuid;au uuid;sid uuid:=gen_random_uuid();bid uuid:=gen_random_uuid();mbid uuid:=gen_random_uuid();k uuid:=gen_random_uuid();p jsonb;line jsonb;i uuid;i2 uuid;hold_id uuid;hold2 uuid;grant_payload jsonb;term jsonb;r jsonb;expiry timestamptz;source_id uuid:=gen_random_uuid();source2 uuid:=gen_random_uuid();
 begin
  select id,auth_id into strict a,au from loxada_hq.account where active and role='executive';
  insert into auth.sessions(id,user_id,created_at) values(sid,au,clock_timestamp());
  expiry:=clock_timestamp()+interval '15 minutes';
  line:=jsonb_build_object('work','QA work','season','1','episode','1','version','QA version','amount_minor','12000','territory','PH','rights_from','2026-01-01','rights_until','2099-01-01','delivery_due','2027-01-01');
- p:=jsonb_build_object('intent_id',source_id,'version',1,'supplier_id',gen_random_uuid(),'supplier_role','licensor','amount_minor','24000','currency','PHP','evidence_hash',repeat('a',64),'quote_valid_until',clock_timestamp()+interval '1 hour','method','per_accepted_episode','lines',jsonb_build_array(line,jsonb_set(line,'{episode}','"2"')),'payment_schedule',jsonb_build_object('trigger','each_accepted','advance_by_line',jsonb_build_array(3000,0)));
+ p:=jsonb_build_object('intent_id',source_id,'version',1,'supplier_id',gen_random_uuid(),'supplier_role','licensor','amount_minor','24000','currency','PHP','evidence_hash',repeat('a',64),'quote_valid_until',clock_timestamp()+interval '1 hour','method','per_accepted_episode','lines',jsonb_build_array(line,jsonb_set(line,'{episode}','"2"')),'payment_schedule',jsonb_build_object('trigger','each_accepted','advance_by_line',jsonb_build_array('3000','0')));
  r:=loxada_link.dispatch('anime-v3-classroom','anime.authority.intent',p);i:=(r->>'hq_intent_id')::uuid;
  if loxada_link.dispatch('anime-v3-classroom','anime.authority.intent',p) is distinct from r then raise exception 'Request replay changed';end if;
  begin perform loxada_link.dispatch('anime-v3-classroom','anime.authority.intent',jsonb_set(p,'{amount_minor}','"1"'));raise exception 'Invalid total accepted' using errcode='ZX001';exception when raise_exception then null;end;
  begin perform loxada_link.dispatch('anime-v3-classroom','anime.authority.intent',jsonb_set(p,'{evidence_hash}',to_jsonb(repeat('b',64))));raise exception 'Changed intent accepted' using errcode='ZX001';exception when raise_exception then null;end;
+ cancel_result:=loxada_link.dispatch('anime-v3-classroom','anime.authority.cancel',jsonb_build_object('intent_id',cancel_source,'evidence_hash',repeat('a',64)));
+ if cancel_result->>'outcome'<>'no_grant' or loxada_link.dispatch('anime-v3-classroom','anime.authority.cancel',jsonb_build_object('intent_id',cancel_source,'evidence_hash',repeat('a',64))) is distinct from cancel_result then raise exception 'Cancel before arrival replay failed';end if;
+ cancel_i:=(loxada_link.dispatch('anime-v3-classroom','anime.authority.intent',jsonb_set(p,'{intent_id}',to_jsonb(cancel_source)))->>'hq_intent_id')::uuid;
  i2:=(loxada_link.dispatch('anime-v3-classroom','anime.authority.intent',jsonb_set(p,'{intent_id}',to_jsonb(source2)))->>'hq_intent_id')::uuid;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',au,'session_id',sid,'role','authenticated')::text,true);
  execute 'set local role authenticated';
@@ -22,11 +25,13 @@ begin
  insert into loxada_hq.budget(id,department,label,currency,limit_minor,approved_by,valid_from,valid_to) values(mbid,'merchandise','ROLLBACK QA','PHP',100000,a,clock_timestamp()-interval '1 day',clock_timestamp()+interval '1 day');
  execute 'set local role authenticated';
  begin perform public.hq_anime_authority_command('authorize_intent',jsonb_build_object('key',gen_random_uuid(),'budget_id',mbid,'id',i,'version',1,'evidence_hash',repeat('a',64),'expires_at',expiry));raise exception 'Cross-department budget accepted' using errcode='ZX001';exception when raise_exception then null;end;
+ begin perform public.hq_anime_authority_command('authorize_intent',jsonb_build_object('key',gen_random_uuid(),'budget_id',bid,'id',cancel_i,'version',1,'evidence_hash',repeat('a',64),'expires_at',expiry));raise exception 'Cancelled request granted' using errcode='ZX001';exception when raise_exception then null;end;
  hold_id:=public.hq_anime_authority_command('authorize_intent',jsonb_build_object('key',k,'budget_id',bid,'id',i,'version',1,'evidence_hash',repeat('a',64),'expires_at',expiry));
  if public.hq_anime_authority_command('authorize_intent',jsonb_build_object('key',k,'budget_id',bid,'id',i,'version',1,'evidence_hash',repeat('a',64),'expires_at',expiry))<>hold_id then raise exception 'Grant replay changed';end if;
  begin perform public.hq_anime_authority_command('authorize_intent',jsonb_build_object('key',gen_random_uuid(),'budget_id',bid,'id',i2,'version',1,'evidence_hash',repeat('a',64),'expires_at',expiry));raise exception 'Overspend allowed' using errcode='ZX001';exception when raise_exception then null;end;
  execute 'reset role';
  if (select reserved_minor from loxada_hq.budget_exposure where id=bid)<>24000 or (select available_minor from loxada_hq.budget_exposure where id=bid)<>6000 then raise exception 'Reserved exposure mismatch';end if;
+ if loxada_link.dispatch('anime-v3-classroom','anime.authority.cancel',jsonb_build_object('intent_id',source_id,'evidence_hash',repeat('a',64)))->>'outcome'<>'grant_exists' then raise exception 'Existing grant incorrectly cancelled';end if;
  select payload into strict grant_payload from loxada_link.job where peer='anime-v3-classroom' and operation='anime.authority.grant' and effect_key=hold_id::text;
  if grant_payload->>'intent_id'<>source_id::text or grant_payload->>'amount_minor'<>'24000' or grant_payload->>'evidence_hash'<>repeat('a',64) then raise exception 'Wrong grant wire scope';end if;
  term:=jsonb_build_object('hold_id',hold_id,'intent_id',source_id,'version',1,'evidence_hash',repeat('a',64),'terminal_key',source_id::text,'disposition','never_bound','commitment_id',null,'terminal_at',clock_timestamp());
