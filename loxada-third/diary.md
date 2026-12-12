@@ -331,3 +331,5 @@ All four V3 projects use main → production for future updates; use stable prod
 
 ## 2026-12-12 — Merchandise connected normal core business cycle
 - Exact reviewed-item checkout and private role-checked command boundaries; one connected normal procurement-to-sale/settlement rollback regression passed, five earlier suites passed, source evidence reconciled and no persistent business records. Main 064a8cd UI not yet observed; latest READY 20854e9. [Checkpoint](implementation/core-business-cycle.md). Synthetic inbound authority/terms, no actual signed transport or authenticated browser acceptance. Prioritize essential after-sales/replenishment/BI and actual acceptance, not additional minor edge expansion. Other department runtime unchanged.
+
+- Anime supplier compensation deployment recheck: explicit production main 4851518 deploy rejected HTTP 402 api-deployments-free-per-day (more than 100; retryAfter 86400). Last READY remains 9b09c64. No paid upgrade, alternate deployment or bypass. Migrations applied, new UI on main but build/live verification pending. Core-first sequence unchanged.
