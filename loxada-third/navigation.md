@@ -162,3 +162,6 @@ See [linked replacement checkpoint](implementation/linked-supplier-replacement.m
 
 ## Current Merchandise checkpoint — current cart and delivery review
 See [checkout checkpoint](implementation/current-cart-review.md). Exact current-cart quote and delivery confirmation implemented; rollback evidence passed. Next buyer product discovery/detail/variant evaluation, order history, fulfillment/after-sales, BI and genuine acceptance. Merchandise first; other owners separate.
+
+## Current Merchandise checkpoint — buyer variant detail
+See [buyer variant checkpoint](implementation/buyer-variant-detail.md). Exact combination identity, reviewed specifications and focused buyer detail implemented; rollback evidence passed. Next order history/receipts and remaining buyer/fulfillment/after-sales, BI and genuine acceptance. Merchandise first; other owners separate.
