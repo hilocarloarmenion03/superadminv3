@@ -42,9 +42,9 @@ begin
  select * into strict j from loxada_link.job where peer='anime-v3-classroom' and operation='anime.termination.decision' and effect_key=term_key::text;
  perform loxada_link.on_result(j,jsonb_build_object('status','accepted','termination_id',term_id,'decision_id',term_key,
   'evidence_hash',packet->>'evidence_hash','outcome','effective','decided_at',clock_timestamp()));
- if (select bound_minor from loxa_hq.budget_exposure where id=budget_id)<>12000
-  or (select available_minor from loxa_hq.budget_exposure where id=budget_id)<>18000
-  or (select released_minor from loxa_hq.budget_exposure where id=budget_id)<>12000 then
+ if (select bound_minor from loxada_hq.budget_exposure where id=budget_id)<>12000
+  or (select available_minor from loxada_hq.budget_exposure where id=budget_id)<>18000
+  or (select released_minor from loxada_hq.budget_exposure where id=budget_id)<>12000 then
   raise exception 'Termination exposure not conserved';end if;
 end $$;
 select 'HQ Anime termination decision and exposure-release regression passed' result;
