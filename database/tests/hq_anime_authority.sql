@@ -1,6 +1,6 @@
 begin;
 do $$
-declare cancel_source uuid:=gen_random_uuid(); cancel_i uuid; cancel_result jsonb; a uuid;au uuid;sid uuid:=gen_random_uuid();bid uuid:=gen_random_uuid();mbid uuid:=gen_random_uuid();k uuid:=gen_random_uuid();p jsonb;line jsonb;i uuid;i2 uuid;hold_id uuid;hold2 uuid;grant_payload jsonb;term jsonb;r jsonb;expiry timestamptz;source_id uuid:=gen_random_uuid();source2 uuid:=gen_random_uuid();
+declare decline_source uuid:=gen_random_uuid(); decline_i uuid; decline_id uuid; cancel_source uuid:=gen_random_uuid(); cancel_i uuid; cancel_result jsonb; a uuid;au uuid;sid uuid:=gen_random_uuid();bid uuid:=gen_random_uuid();mbid uuid:=gen_random_uuid();k uuid:=gen_random_uuid();p jsonb;line jsonb;i uuid;i2 uuid;hold_id uuid;hold2 uuid;grant_payload jsonb;term jsonb;r jsonb;expiry timestamptz;source_id uuid:=gen_random_uuid();source2 uuid:=gen_random_uuid();
 begin
  select id,auth_id into strict a,au from loxada_hq.account where active and role='executive';
  insert into auth.sessions(id,user_id,created_at) values(sid,au,clock_timestamp());
@@ -21,7 +21,7 @@ begin
  begin perform loxada_link.receive_anime_intent(p);raise exception 'Private inbound handler exposed' using errcode='ZX001';exception when insufficient_privilege then null;end;
  execute 'reset role';
  -- Test-only capability, rolled back. No actual grant is delivered.
- update loxada_link.peer_key set capabilities=capabilities||array['anime.authority.grant'] where peer='anime-v3-classroom' and direction='send' and enabled;
+ update loxada_link.peer_key set capabilities=capabilities||array['anime.authority.grant','anime.authority.no_grant'] where peer='anime-v3-classroom' and direction='send' and enabled;
  insert into loxada_hq.budget(id,department,label,currency,limit_minor,approved_by,valid_from,valid_to) values(mbid,'merchandise','ROLLBACK QA','PHP',100000,a,clock_timestamp()-interval '1 day',clock_timestamp()+interval '1 day');
  execute 'set local role authenticated';
  begin perform public.hq_anime_authority_command('authorize_intent',jsonb_build_object('key',gen_random_uuid(),'budget_id',mbid,'id',i,'version',1,'evidence_hash',repeat('a',64),'expires_at',expiry));raise exception 'Cross-department budget accepted' using errcode='ZX001';exception when raise_exception then null;end;
@@ -30,6 +30,13 @@ begin
  if public.hq_anime_authority_command('authorize_intent',jsonb_build_object('key',k,'budget_id',bid,'id',i,'version',1,'evidence_hash',repeat('a',64),'expires_at',expiry))<>hold_id then raise exception 'Grant replay changed';end if;
  begin perform public.hq_anime_authority_command('authorize_intent',jsonb_build_object('key',gen_random_uuid(),'budget_id',bid,'id',i2,'version',1,'evidence_hash',repeat('a',64),'expires_at',expiry));raise exception 'Overspend allowed' using errcode='ZX001';exception when raise_exception then null;end;
  execute 'reset role';
+ decline_i:=(loxada_link.dispatch('anime-v3-classroom','anime.authority.intent',jsonb_set(p,'{intent_id}',to_jsonb(decline_source)))->>'hq_intent_id')::uuid;
+ execute 'set local role authenticated';
+ decline_id:=public.hq_anime_decline(decline_i,repeat('a',64),'QA decline');
+ if public.hq_anime_decline(decline_i,repeat('a',64),'QA decline')<>decline_id then raise exception 'Decline replay failed';end if;
+ begin perform public.hq_anime_authority_command('authorize_intent',jsonb_build_object('key',gen_random_uuid(),'budget_id',bid,'id',decline_i,'version',1,'evidence_hash',repeat('a',64),'expires_at',expiry));raise exception 'Declined request granted' using errcode='ZX001';exception when raise_exception then null;end;
+ execute 'reset role';
+ if not exists(select 1 from loxada_link.job where operation='anime.authority.no_grant' and effect_key=decline_id::text and payload->>'reason'='declined') then raise exception 'Decline receipt not queued';end if;
  if (select reserved_minor from loxada_hq.budget_exposure where id=bid)<>24000 or (select available_minor from loxada_hq.budget_exposure where id=bid)<>6000 then raise exception 'Reserved exposure mismatch';end if;
  if loxada_link.dispatch('anime-v3-classroom','anime.authority.cancel',jsonb_build_object('intent_id',source_id,'evidence_hash',repeat('a',64)))->>'outcome'<>'grant_exists' then raise exception 'Existing grant incorrectly cancelled';end if;
  select payload into strict grant_payload from loxada_link.job where peer='anime-v3-classroom' and operation='anime.authority.grant' and effect_key=hold_id::text;
