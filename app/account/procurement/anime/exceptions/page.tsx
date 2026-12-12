@@ -5,7 +5,7 @@ import {getCurrentAccount} from "@/lib/auth/account";
 import {createClient} from "@/lib/supabase/server";
 import {animeExceptionalAction} from "./actions";
 export const dynamic="force-dynamic";
-type Refund={id:string;request:{proposal_id:string;case_id:string;bill_id:string;charge_id:string;amount_minor:string;currency:string;evidence_hash:string;proposer:string;reviewer:string;delegation_id:string};amount_minor:number;evidence_hash:string;delegation_id:string;received_at:string;decision:string|null;decision_evidence:string|null;decided_at:string|null;expires_at:string|null;authority_id:string|null;terminal:{disposition:string}|null};
+type Refund={id:string;request:{proposal_id:string;case_id:string;bill_id:string;charge_id:string;amount_minor:string;currency:string;evidence_hash:string;proposer:string;reviewer:string;delegation_id:string};amount_minor:number;evidence_hash:string;delegation_id:string;received_at:string;decision:string|null;decision_evidence:string|null;decided_at:string|null;expires_at:string|null;authority_id:string|null;terminal:{disposition:string}|null;terminal_at:string|null};
 type Delegation={id:string;staff_key:string;evidence:string;valid_until:string;granted_at:string;revoked_at:string|null};
 type Termination={id:string;hold_id:string;request_payload:{evidence_hash:string;evidence:{commitment_id:string;original_minor:number;surviving_minor:number;release_minor:number;currency:string;reason:string;proposer:string;accepted:{line_no:number;amount_minor:number;delivery_id:string;inspection_id:string}[];remaining:{line_no:number;amount_minor:number}[]}};received_at:string;decision:string|null;decision_evidence:string|null;decided_at:string|null;expires_at:string|null;outcome:string|null;original_minor:number|null;surviving_minor:number|null;released_minor:number|null};
 const money=(value:number|string)=>{const n=BigInt(value);const whole=n/100n;const cents=(n%100n).toString().padStart(2,"0");return `${new Intl.NumberFormat("en-PH",{style:"currency",currency:"PHP",maximumFractionDigits:0}).format(whole)}.${cents}`;};
@@ -32,7 +32,7 @@ export default async function AnimeExceptions({searchParams}:{searchParams:Promi
      <label className="block text-sm md:col-span-2">Qualification / delegation evidence<textarea name="evidence" required maxLength={1000} className="field mt-1" placeholder="Document the independent review qualification and authority scope."/></label>
      <button className="primary-button md:col-span-2">Delegate reviewer to Anime</button>
     </form>
-    {delegations.length===0?<p className="text-sm">No Anime reviewer delegations recorded.</p>:<div className="space-y-2">{delegations.map(d=><article key={d.id} className="border-t pt-2 text-sm"><p className="font-medium">Reviewer {d.staff_key}</p><p>{d.evidence}</p><p>Valid until {date(d.valid_until)} · {d.revoked_at?"Revoked":"Active record"}</p><p className="text-xs break-all">Delegation {d.id}</p></article>)}</div>}
+    {delegations.length===0?<p className="text-sm">No Anime reviewer delegations recorded.</p>:<div className="space-y-2">{delegations.map(d=><article key={d.id} className="border-t pt-2 text-sm"><p className="font-medium">Reviewer {d.staff_key}</p><p>{d.evidence}</p><p>Valid until {date(d.valid_until)} · {d.revoked_at?"Revoked":new Date(d.valid_until).getTime()>Date.now()?"Active":"Expired"}</p><p className="text-xs break-all">Delegation {d.id}</p></article>)}</div>}
    </section>
    <section className="management-card space-y-3">
     <h2 className="font-semibold">Customer refund requests</h2>
