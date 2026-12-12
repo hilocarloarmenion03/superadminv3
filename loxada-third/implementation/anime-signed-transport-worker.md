@@ -23,3 +23,10 @@
 3. Complete real media-byte/container/codec inspection and authenticated supplier/subscriber browser acceptance.
 4. Finish HQ-integrated Anime refund, termination and independent-review workflows. Anime currently has one active Administrator; do not invent a second reviewer.
 5. Configure actual subscription terms/payment provider and supplier settlement only with owner-approved prices, terms and provider evidence.
+
+## Regression and business-boundary follow-up
+- Re-ran 27 tracked Anime SQL regression files against the live Anime database after peer activation and worker installation: 26 passed. The standalone anime_supplier_compensation.sql call was blocked by the connector safety check; anime_supplier_full_acceptance.sql passed.
+- Fixed stale rollback-test assumptions that treated the HQ peer as ping-only after its authority capabilities were enabled. Tests now restore postgres role explicitly before private peer-key fixture mutations, and no longer assert that a live authority capability is unavailable.
+- The termination-stale regression now asserts fail-closed behavior when the HQ Anime termination receiver/capability is absent; it passes. HQ issues #2 (Anime refund authority) and #3 (Anime termination authority) remain open.
+- Live Anime business tables were verified empty: no inquiries, acquisition intents, commitments, deliveries, catalog works/episodes, subscriber periods, supplier obligations/settlements, support cases, refund proposals or terminations. Only signed ping transport receipts/jobs persist.
+- No commercial data, prices, rights evidence, budget, grant, payment or settlement was fabricated.
