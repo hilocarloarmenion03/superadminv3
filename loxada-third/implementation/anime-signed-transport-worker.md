@@ -2,20 +2,24 @@
 2026-12-12 | Core circulation | I02/I04/I06/P10
 
 ## Gap found from live audit
-Anime's signed envelope, peer keys, receive dispatch and durable outbox existed, but the deployed Anime database had no HTTP extension, no pg_cron scheduler, and no outbound worker. HQ's existing worker was scoped to Merchandise. Both Anime↔HQ peer keys were enabled for ping only; therefore Anime commercial jobs could not circulate.
+Anime had a signed envelope, peer-key tables and typed acquisition handlers but lacked an outbound HTTPS worker and scheduler. HQ's existing worker remained scoped to Merchandise. A separate Anime migration has since activated the exact Anime authority peer allowlists in both directions.
 
 ## Implemented in Anime
-- Added a private pgsql-http client schema and pg_cron scheduler; did not enable pg_net.
-- Added a disabled-by-default worker peer configuration for the single HQ classroom peer, private worker attempt telemetry, a peer-scoped packet preparer, and an outbound worker procedure.
-- Worker commits the signed attempt before HTTPS, uses the existing classroom publishable-key boundary, validates response size and signature through the existing finish command, retries by durable lease and bounded attempts, and quarantines exhausted work for review.
-- One-minute cron schedule is installed but inert until the owner-authorized HQ publishable key is configured and the peer capabilities are mutually enabled. No API key, Vault secret, budget, supplier request, payment, or capability was activated by this migration.
-- No changes to HQ or other department namespaces. HQ counterpart worker expansion remains a coordinated dependency; the current HQ worker is still Merchandise-targeted.
+- Commit 697e6c6 adds a private pgsql-http client schema, pg_cron scheduler, private worker configuration/attempt tables, peer-scoped packet preparation and outbound worker procedure.
+- Commit 9c1f6cc pins the worker procedure search_path after the security advisor identified a mutable-path warning.
+- Migration 20261212034000_anime_activate_hq_authority_peer is now on main and applied: Anime send allows anime.authority.intent, anime.authority.terminal and anime.authority.cancel; Anime receive allows anime.authority.grant and anime.authority.no_grant. HQ peer keys are active in the reciprocal direction.
+- The one-minute Anime cron schedule is active and its first recorded run succeeded. The worker has no enabled peer configuration, zero attempts and zero non-ping jobs. It therefore exits safely without sending requests.
+- No service-role key, budget, supplier request, payment, grant or real commercial action was created. The worker uses only the existing publishable-key boundary and signed envelope.
+- HQ's current scheduled worker remains Merchandise-targeted. HQ issue #1 remains open; a reciprocal Anime-targeted HQ worker/configuration is still required before grant and terminal responses can be delivered automatically.
 
 ## Verification
-- Migration is tracked in supabase/migrations/20261212030400_anime_signed_transport_worker.sql.
-- Rollback-only packet-preparation regression validates exact classroom sender/audience, ping operation, HMAC envelope, durable attempt and lease transition.
-- Live post-migration checks: extension installation, private schema ACL, cron job registration, worker config disabled/no configured peer, and zero non-ping Anime authority jobs.
-- This proves Anime worker readiness and safe fail-closed behavior, not live signed Anime business transport or a complete business cycle.
+- Rollback-only packet-preparation regression passed exact classroom sender/audience, operation, HMAC shape, durable attempt and lease transition.
+- Live DB verified http 1.6, pg_cron 1.6.4, private HTTP schema ACL, one active cron schedule, pinned procedure search_path, zero enabled worker configs, zero worker attempts and zero non-ping jobs.
+- Cron history records a successful CALL with no external request because configuration is disabled.
+- Current Vercel production latest observed READY commit 1ad564d. Worker changes are database/migration-only; deployment of commits 697e6c6 and 9c1f6cc has not been observed and no frontend change is included in them.
 
 ## Remaining acceptance
-HQ must add an Anime-targeted worker path and reciprocal capability allowlists. Then configure the existing publishable key and owner-approved classroom capability keys, send a genuine authorized acquisition intent through HQ Executive budget control, verify grant/terminal receipts, and complete authenticated browser and real media bytes acceptance. No real commercial action or price is assumed.
+1. HQ adds its Anime-targeted outbound worker and private publishable-key configuration, preserving the Merchandise worker.
+2. Complete a signed HTTPS acquisition intent → HQ receipt → Executive budget decision → signed grant/no-grant → Anime binding/never-bound → HQ terminal round-trip.
+3. Run real concurrent exposure and lost-ACK/retry acceptance, then complete authenticated browser and real media bytes acceptance.
+4. Resolve HQ exceptional refund/reviewer and termination dependencies. Do not fabricate an independent reviewer, commercial budget, subscription price, rights evidence or supplier terms.
