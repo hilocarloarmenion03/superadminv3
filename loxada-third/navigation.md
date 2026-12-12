@@ -159,3 +159,6 @@ See [termination exposure checkpoint](implementation/termination-exposure-reconc
 
 ## Current Merchandise checkpoint — linked supplier replacement
 See [linked replacement checkpoint](implementation/linked-supplier-replacement.md). Prospective replacement after authorized termination supports new negotiated scope under fresh authority, preserving original obligations. Remaining contract edge cases explicit; prioritize buyer, fulfillment, after-sales, BI and genuine acceptance. Merchandise first, HQ dependencies only.
+
+## Current Merchandise checkpoint — current cart and delivery review
+See [checkout checkpoint](implementation/current-cart-review.md). Exact current-cart quote and delivery confirmation implemented; rollback evidence passed. Next buyer product discovery/detail/variant evaluation, order history, fulfillment/after-sales, BI and genuine acceptance. Merchandise first; other owners separate.
