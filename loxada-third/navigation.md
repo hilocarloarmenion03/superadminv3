@@ -183,3 +183,8 @@ See [core after-sales checkpoint](implementation/core-after-sales-cycle.md). Nor
 
 ## Current Merchandise checkpoint — replenishment decision circulation
 See [replenishment checkpoint](implementation/replenishment-decision-circulation.md). FR-PH06/CMD32 nonbinding recommendations and human decisions linked to existing quotation negotiation, rollback verification passed. Next documented FR-BI/P12 data warehouse, OLAP, four analytics and decision outcome evaluation, then integrated authenticated acceptance. Reviewer, guest boundary and latest UI deployment remain open.
+
+
+## Current Merchandise checkpoint — replenishment decision-to-outcome lineage
+
+See [replenishment outcome lineage checkpoint](implementation/replenishment-outcome-lineage.md). Human replenishment decisions now trace through the exact quote/revision and, after a separate review where needed, through HQ authority, binding commitment, accepted receipt, payable, invoice, settlement and completion record. Twenty related rollback suites passed; no test data remained. Production UI deployment is READY. Next core priority is genuine signed Merchandise–HQ authority/terminal acceptance and authenticated browser acceptance; do not advance BI before those gates.
