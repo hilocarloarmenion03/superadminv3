@@ -70,3 +70,5 @@ No paid resources, new commercial terms, fabricated business history, or real fi
 - Executive UI added at `/account/procurement/anime/exceptions` for reviewer delegation, exact refund decisions and supplier termination decisions. Source is committed to HQ main; deployment remains pending because Vercel's deployment rate limit is active.
 
 - Additional live transport verification: Merchandise→HQ signed ping accepted on 2026-12-12 03:34 UTC and is present in HQ's receipt ledger. Anime→HQ was already accepted. Manga's HQ→Manga signed receipt is present; Manga→HQ is initiated by its manual department-side `syncPeer` workflow rather than a scheduled worker.
+
+- HQ's Anime exceptional workspace serializes minor-unit amounts as decimal strings, preserving exact financial values across the JSON/JavaScript boundary.
