@@ -38,6 +38,7 @@ begin
  perform loxada_link.on_result(j,jsonb_build_object('status','accepted','proposal_id',proposal2,'decision_id',decline_id));
  workspace:=public.hq_anime_exceptional_workspace();
  if jsonb_array_length(workspace->'refund_requests')<2 then raise exception 'Refund workspace projection incomplete';end if;
+ if jsonb_typeof(workspace->'refund_requests'->0->'amount_minor') is distinct from 'string' then raise exception 'Refund amount lost exact minor-unit precision';end if;
 end $$;
 select 'HQ Anime refund delegation, grant, terminal, and no-grant circulation passed' result;
 rollback;
