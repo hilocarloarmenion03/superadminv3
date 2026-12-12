@@ -24,7 +24,7 @@ begin
  select bound_minor into strict bound from loxada_hq.budget_exposure where id=budget_id;
  if bound<>120000 or (select state from loxada_hq.manga_authority_hold where id=hold_id)<>'bound' then raise exception 'Manga bound exposure reconciliation failed';end if;
  line:=jsonb_set(line,'{publication_id}',to_jsonb(gen_random_uuid()));
- decl_intent_payload:=jsonb_build_object('intent_id',decl_source,'version',1,'source_kind','publisher_quote','source_inquiry_id',decl_inquiry,'quote_revision',2,'supplier_id',supplier,'supplier_role','publisher','medium','digital','amount_minor','120000','currency','PHP','quote_valid_until',expiry,'terms','Rollback-only declined terms','lines',jsonb_build_array(line),'payment_schedule',jsonb_build_object('trigger','line_specific','advance_by_line',jsonb_build_array('0')));
+ decl_payload:=jsonb_build_object('intent_id',decl_source,'version',1,'source_kind','publisher_quote','source_inquiry_id',decl_inquiry,'quote_revision',2,'supplier_id',supplier,'supplier_role','publisher','medium','digital','amount_minor','120000','currency','PHP','quote_valid_until',expiry,'terms','Rollback-only declined terms','lines',jsonb_build_array(line),'payment_schedule',jsonb_build_object('trigger','line_specific','advance_by_line',jsonb_build_array('0')));
  decl_hash:=encode(sha256(convert_to(decl_payload::text,'UTF8')),'hex');decl_payload:=decl_payload||jsonb_build_object('evidence_hash',decl_hash);
  decl_hq:=(loxada_link.receive_manga_intent(decl_payload)->>'hq_intent_id')::uuid;
  execute 'set local role authenticated';
