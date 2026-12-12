@@ -13,7 +13,7 @@ export async function animeExceptionalAction(form:FormData){
   if(error||!data.user||data.user.is_anonymous||!data.user.email_confirmed_at||(await readCurrentAccount(c))?.role!=="executive")throw Error("not authorized");
   if(!["delegate_reviewer","authorize_refund","decline_refund","approve_termination","decline_termination"].includes(op))throw Error("invalid operation");
   if(p.expires_at)p.expires_at=p.expires_at+":00+08:00";
-  if(op==="authorize_refund"&&(!/^\d{1,18}$/.test(p.amount_minor??"")||Number(p.amount_minor)<=0))throw Error("invalid amount");
+  if(op==="authorize_refund"&&(!/^\d{1,18}$/.test(p.amount_minor??"")||BigInt(p.amount_minor)<=0n))throw Error("invalid amount");
   if(op==="delegate_reviewer"&&!/^[0-9a-f-]{36}$/i.test(p.staff??""))throw Error("invalid staff identity");
   const r=await c.rpc("hq_anime_exceptional_command",{p_action:op,p_data:p});
   if(r.error)throw r.error;
