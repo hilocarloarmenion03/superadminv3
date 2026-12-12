@@ -1,5 +1,5 @@
 -- Correct the PL/pgSQL variable/column name collision in Anime termination outcome reconciliation.
-create function loxada_hq.record_anime_termination_outcome(p jsonb,v jsonb) returns void
+create or replace function loxada_hq.record_anime_termination_outcome(p jsonb,v jsonb) returns void
 language plpgsql set search_path=pg_catalog as $$
 declare r loxada_hq.anime_termination_request;h loxada_hq.anime_authority_hold;i loxada_hq.anime_acquisition_intent;
  bid uuid;v_outcome text;at_time timestamptz;ev jsonb;released bigint;surviving bigint;
