@@ -174,3 +174,6 @@ See [catalog readiness checkpoint](implementation/catalog-readiness.md). Reviewe
 
 ## Current Merchandise checkpoint — failed delivery attempts
 See [failed delivery checkpoint](implementation/failed-delivery-attempts.md). Verified manual failure history, scoped projections and line-level completion guard implemented; rollback evidence passed. Stage 3 remains partial; next fulfillment/after-sales discrepancies, then supplier compensation, BI and integrated acceptance. Merchandise first.
+
+## Current Merchandise checkpoint — connected normal core business cycle
+See [core business cycle checkpoint](implementation/core-business-cycle.md). Connected normal local acquisition, sale, fulfillment and settlement commands verified; exact reviewed metadata bound to quote. Finish core after-sales/replenishment and BI, then real signed/authenticated acceptance. Guest admission/reviewer and latest UI verification remain open. Merchandise first.
