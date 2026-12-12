@@ -177,3 +177,6 @@ See [failed delivery checkpoint](implementation/failed-delivery-attempts.md). Ve
 
 ## Current Merchandise checkpoint — connected normal core business cycle
 See [core business cycle checkpoint](implementation/core-business-cycle.md). Connected normal local acquisition, sale, fulfillment and settlement commands verified; exact reviewed metadata bound to quote. Finish core after-sales/replenishment and BI, then real signed/authenticated acceptance. Guest admission/reviewer and latest UI verification remain open. Merchandise first.
+
+## Current Merchandise checkpoint — connected core after-sales cycle
+See [core after-sales checkpoint](implementation/core-after-sales-cycle.md). Normal acquisition/sale and inspected return/replacement with buyer closure locally verified; direct case closure guarded. Next replenishment and BI/DW/OLAP/four analytics, then genuine signed/authenticated acceptance. Refund reviewer coverage, guest boundary, latest UI and remaining acceptance gates open.
