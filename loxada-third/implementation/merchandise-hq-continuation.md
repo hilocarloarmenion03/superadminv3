@@ -11,3 +11,12 @@ Actual commits: merchv3 main cabf38bf6a51761323f84192336f7dd7bc3963b9; HQ main f
 - Final live counts: zero products/orders/payables/settlements/analytics requests, HQ budgets/intents/stock/payable/settlement facts all zero. Both buyer and supplier classroom sandbox configuration disabled. Test fixtures rolled back.
 
 Next: complete actual signed procurement request → Executive budget/authorization → signed grant → supplier acceptance/local commitment → terminal receipt → actual receipt/inspection/invoice/settlement → source-to-HQ reconciliation and signed analytics in protected classroom. Use minimal explicitly authorized coherent fixtures, not final historical seed. Finish media/rights and legal scope, inventory cost and disposition, after-sales line-level returns/refunds and independent review/HQ remedy, provider uncertainty and bounded scheduling, reconciled OLAP and all four analytics, browser/security/concurrency QA. Stay IX02–06, no expansion to Manga/Anime yet.
+
+
+## 2026-12-12 continuation — permanent shortfall replacement and shipping review correction
+
+Merchandise now supports a buyer-requested exact same-item replacement for a permanently missing delivery line under the current customer terms. The Administrator must cite the applicable replacement policy and verify stock before offering; the buyer must accept; existing replacement allocation/pick/pack/dispatch/receipt controls complete the physical remedy. Permanent shortfall completion accepts either an exact confirmed refund or a fully received replacement. The replacement has a distinct inventory movement and does not create a new payment or sale event.
+
+Shipping-policy reviews now have immutable revision lineage. Zero decisions and declined/withdrawn proposals can be corrected; active/confirmed refunds cannot be overwritten; completion evaluates the latest review only. The replacement and shipping-review rollback tests pass, along with 22 focused Merchandise core regressions. No test business data remains.
+
+Still open: protected authenticated browser acceptance, the genuine signed Merchandise–HQ procurement authority business round-trip, supplier contract amendments and remaining operational exceptions. The Vercel production deployment for the new UI was BUILDING at this checkpoint. No budget hold, supplier commitment, payment or external payout was created.

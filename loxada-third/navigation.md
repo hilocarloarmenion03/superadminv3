@@ -157,6 +157,10 @@ See [supplier termination checkpoint](implementation/supplier-termination.md). E
 ## Current Merchandise checkpoint — termination exposure reconciliation
 See [termination exposure checkpoint](implementation/termination-exposure-reconciliation.md). Bounded authorized termination releases exact unused exposure after verified outcome; original authority retained. Next contract amendments/other compensation cases, customer/fulfillment/after-sales, BI and genuine acceptance. Merchandise first; other owners separate.
 
+## Current Merchandise checkpoint — shortfall replacement and shipping-review revisions
+
+See [shortfall remedy checkpoint](implementation/merchandise-acceptance-corrections.md). Permanent missing delivery can now be reconciled by exact confirmed refund or a buyer-requested, Administrator-offered and buyer-accepted same-item replacement. Shipping policy reviews retain append-only correction history. Twenty-two focused Merchandise rollback suites pass; no test data remains. Protected browser acceptance and the real signed HQ authority business round-trip remain open.
+
 ## Current Merchandise checkpoint — linked supplier replacement
 See [linked replacement checkpoint](implementation/linked-supplier-replacement.md). Prospective replacement after authorized termination supports new negotiated scope under fresh authority, preserving original obligations. Remaining contract edge cases explicit; prioritize buyer, fulfillment, after-sales, BI and genuine acceptance. Merchandise first, HQ dependencies only.
 
