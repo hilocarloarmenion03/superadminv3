@@ -58,7 +58,7 @@ begin
  intent:=jsonb_build_object('intent_id',intent_id,'version',1,'supplier_id',supplier,'supplier_role','licensor',
   'amount_minor','24000','currency','PHP','evidence_hash',repeat('c',64),'quote_valid_until',clock_timestamp()+interval '1 hour',
   'method','per_accepted_episode','lines',jsonb_build_array(line1,line2),
-  'payment_schedule',jsonb_build_object('trigger','each_accepted','advance_by_line',jsonb_build_array(0,0)));
+  'payment_schedule',jsonb_build_object('trigger','each_accepted','advance_by_line',jsonb_build_array('0','0')));
  response:=loxada_link.dispatch('anime-v3-classroom','anime.authority.intent',intent);
  intent_id:=(response->>'hq_intent_id')::uuid;
  execute 'set local role authenticated';
