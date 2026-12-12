@@ -1,5 +1,5 @@
 -- Correct Anime termination preflight to accept the source's canonical string-encoded advance amounts.
-create function loxada_link.receive_anime_termination_request(p_peer text,p jsonb) returns jsonb
+create or replace function loxada_link.receive_anime_termination_request(p_peer text,p jsonb) returns jsonb
 language plpgsql set search_path=pg_catalog as $$
 declare k uuid;h loxada_hq.anime_authority_hold%rowtype;i loxada_hq.anime_acquisition_intent%rowtype;
  r loxada_hq.anime_termination_request;v jsonb;line record;n integer;line_count integer;
