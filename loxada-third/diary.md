@@ -393,3 +393,10 @@ All four V3 projects use main → production for future updates; use stable prod
 - HQ procurement-intent, authority-hold and terminal-receipt counts for Merchandise are zero; Merchandise procurement-intent and commitment counts are zero. No actual authority request or financial effect was generated.
 - I02 keeps an ungranted request pending and requires an exact one-use HQ grant before department binding. A separate Merchandise decline/no-grant operation was not invented. The actual signed authority business round-trip remains unaccepted because no durable business request was created; only ping exchanges were used.
 - An attempted Vercel deployment returned the Hobby daily deployment limit (402) and created nothing. The HQ workspace repair is database-only and already applied/tested, so deployment was unnecessary; no plan or billing settings were changed.
+
+
+## 2026-12-12 — Integration implementation register aligned to current evidence
+- Replaced the stale 2026-12-11 “no schema/no HTTP routes” baseline statement with a gate-by-gate implementation register for IX01–IX08. It distinguishes substantial local department workflows, HQ authority backend, signed transport/ping evidence, actual business-event acceptance, warehouse/BI gaps, and intentionally deferred historical data.
+- The current accepted test evidence is 20 Merchandise rollback suites plus eight HQ/transport rollback suites. The Merchandise–HQ pair has active workers and two accepted signed ping receipts in each direction. No actual procurement intent, budget hold, commitment, or payment was created.
+- I02 governs Merchandise no-grant behavior: an ungranted request remains pending; no separate decline/no-grant operation was invented. A controlled signed authority business round-trip remains the next cross-system core acceptance gate.
+- The implementation order remains core business first; no three-year history or enterprise BI expansion before core acceptance.
