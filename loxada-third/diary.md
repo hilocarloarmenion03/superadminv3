@@ -449,3 +449,5 @@ All four V3 projects use main → production for future updates; use stable prod
 - Actual signed pings accepted HQ→Manga/Anime/Merchandise and Anime→HQ. No commercial fixtures persisted. Deployment remains pending because of the existing Vercel rate limit.
 
 - Additional live transport verification: Merchandise→HQ signed ping accepted on 2026-12-12 03:34 UTC and is present in HQ's receipt ledger. Anime→HQ was already accepted. Manga's HQ→Manga signed receipt is present; Manga→HQ is initiated by its manual department-side `syncPeer` workflow rather than a scheduled worker.
+
+- HQ's Anime exceptional workspace serializes minor-unit amounts as decimal strings, preserving exact financial values across the JSON/JavaScript boundary.
