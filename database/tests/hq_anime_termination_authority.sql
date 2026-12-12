@@ -2,7 +2,7 @@ begin;
 do $$
 declare auth_user uuid;sid uuid:=gen_random_uuid();budget_id uuid:=gen_random_uuid();intent_id uuid:=gen_random_uuid();supplier uuid:=gen_random_uuid();
  hold_id uuid;commit_id uuid:=gen_random_uuid();term_id uuid:=gen_random_uuid();term_key uuid:=gen_random_uuid();
- line1 jsonb;line2 jsonb;intent jsonb;evidence jsonb;packet jsonb;response jsonb;j loxada_link.job;
+ line1 jsonb;line2 jsonb;intent jsonb;evidence jsonb;packet jsonb;response jsonb;j loxada_link.job;workspace jsonb;
 begin
  select auth_id into strict auth_user from loxada_hq.account where active and role='executive';
  insert into auth.sessions(id,user_id,created_at) values(sid,auth_user,clock_timestamp());
@@ -46,6 +46,10 @@ begin
   or (select available_minor from loxada_hq.budget_exposure where id=budget_id)<>18000
   or (select released_minor from loxada_hq.budget_exposure where id=budget_id)<>12000 then
   raise exception 'Termination exposure not conserved';end if;
+ workspace:=public.hq_anime_exceptional_workspace();
+ if jsonb_typeof(workspace->'termination_requests'->0->'request_payload'->'evidence'->'release_minor') is distinct from 'string'
+  or jsonb_typeof(workspace->'termination_requests'->0->'released_minor') is distinct from 'string' then
+  raise exception 'Termination amount lost exact minor-unit precision';end if;
 end $$;
 select 'HQ Anime termination decision and exposure-release regression passed' result;
 rollback;
