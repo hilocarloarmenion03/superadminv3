@@ -46,3 +46,10 @@ No paid resources, new commercial terms, fabricated business history, or real fi
 - Live scheduled-worker verification (2026-12-12 03:12 UTC): HQ sent one new signed ping to each department; all three HQ jobs ended `done/accepted`, and each remote department database recorded an accepted signed ping receipt from `hq-v3-classroom`. This is transport proof only, not business-event acceptance.
 - The same HQ worker is configured for MangaLightNovel, but its peer remains ping-only. Manga's current source workflow has not yet implemented the binding acquisition proposal/rights assessment and matching HQ dispatch contract. No speculative authority capability was enabled.
 - No live acquisition, budget, commitment, refund, payment, or commercial history was created. The tests use rollback-only synthetic fixtures. A genuine signed business request/grant/terminal round-trip and authenticated browser acceptance remain outstanding. The UI change is committed to main but has not been deployed; the existing Vercel deployment rate limit remains in effect.
+
+
+## 2026-12-12 — Anime/HQ live signed transport evidence
+- Anime and HQ authority peer keys are enabled with the exact Anime acquisition allowlists. Anime outbound worker config is enabled with the HQ publishable key only; HQ all-peer worker config is enabled for Anime, MangaLightNovel and Merchandise.
+- Live signed HTTPS ping succeeded in both directions. Anime→HQ: HQ receipt accepted and Anime outbox done/accepted. HQ→Anime: Anime receipt accepted and HQ outbox done/accepted. Both cron jobs are active and successful.
+- The Anime worker uses private pgsql-http + pg_cron; no pg_net or service-role key. Its transaction-control fix uses first-statement search_path pinning because procedure SET clauses prohibit COMMIT.
+- Ping proves transport only. No signed acquisition business event, HQ budget hold/grant, terminal settlement, refund or commercial payment has been executed. Actual supplier terms, rights evidence and approved budget are required for that acceptance.
