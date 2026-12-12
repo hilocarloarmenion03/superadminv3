@@ -315,3 +315,6 @@ All four V3 projects use main → production for future updates; use stable prod
 
 ## 2026-12-12 — Merchandise reviewed catalog readiness
 - Shared spec/media gate across offer, catalog, media and checkout; exact reviewed sizes and contextual Admin hold. Expanded variant and three updated prior rollback suites passed, zero retained fixtures, private/anonymous access denied. Older offer fixtures need updated prerequisites. Latest READY eb67454, newest UI not observed. Guest discovery remains blocked by required classroom admission boundary (no public fictional commerce). [Checkpoint](implementation/catalog-readiness.md). Next fulfillment/after-sales; no other department runtime changes.
+
+## 2026-12-12 — Merchandise failed delivery attempts
+- One tracked migration, actual attempt history and exact remaining receipt guard, contextual Admin and Buyer views. New rollback suite and four prior suites passed; zero retained attempts/orders/shipments/money/outbox, RLS/ACL checked. Latest READY eb67454 predates UI 8bec3c3. [Checkpoint](implementation/failed-delivery-attempts.md). Stage 3 continues with remaining fulfillment/after-sales gaps; guest discovery, reviewer coverage and integrated acceptance open. No other department runtime changes.

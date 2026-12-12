@@ -171,3 +171,6 @@ See [order history checkpoint](implementation/buyer-order-history-receipts.md). 
 
 ## Current Merchandise checkpoint — catalog readiness
 See [catalog readiness checkpoint](implementation/catalog-readiness.md). Reviewed specs and applicable measurement gate and size comparison implemented for authenticated buyers, rollback evidence passed. Guest discovery, latest frontend and full earlier fixture/acceptance verification remain open. Next fulfillment/after-sales, compensation exceptions, BI and integrated acceptance. Merchandise first.
+
+## Current Merchandise checkpoint — failed delivery attempts
+See [failed delivery checkpoint](implementation/failed-delivery-attempts.md). Verified manual failure history, scoped projections and line-level completion guard implemented; rollback evidence passed. Stage 3 remains partial; next fulfillment/after-sales discrepancies, then supplier compensation, BI and integrated acceptance. Merchandise first.
