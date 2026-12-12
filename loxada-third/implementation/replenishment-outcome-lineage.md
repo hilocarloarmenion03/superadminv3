@@ -31,9 +31,19 @@ Relevant scope: FR-ME01, FR-PH06, FR-BI23; P06/P08/P10; CMD32 and existing suppl
 
 ## Remaining core acceptance and next step
 
-1. Complete genuine authenticated Merchandise–Headquarters signed authority acceptance for request, grant, decline/no-grant, terminal binding, and terminal reconciliation against the current HQ implementation. The rollback suite's local synthetic grant is not proof of the signed cross-system path.
+1. Complete genuine authenticated Merchandise–Headquarters signed authority acceptance for request, grant, exact binding, and terminal binding/release reconciliation against the current HQ implementation. Under I02, an ungranted request remains pending; do not invent a separate decline/no-grant action for Merchandise. The rollback suite's local synthetic grant is not proof of the signed cross-system business path.
 2. Complete authenticated browser acceptance for Administrator, supplier, and buyer paths, including guest/reviewer boundaries and the latest deployed interface.
 3. Close any remaining documented contract-amendment and customer-remedy exceptions before declaring the Merchandise core cycle complete.
 4. Only after core acceptance, resume the documented enterprise DW/ETL, OLAP, four analytics, and historical-data work.
 
 No real financial effect, historical data population, policy change, or additional spend was introduced.
+
+
+## Additional Headquarters transport and authority verification — 2026-12-12
+
+- Both production database transport workers are enabled and scheduled: Merchandise has an active signed-transport cron, and Headquarters has an active Merchandise signed-transport cron. Each side has an enabled worker configuration, publishable key present, and two enabled peer-key directions with Vault secrets present.
+- Each direction has two completed ping jobs and two accepted signed ping receipts. This proves that the configured authenticated transport can reach the peer and complete harmless ping exchanges; it does not prove a procurement authority message was exchanged.
+- The Merchandise and Headquarters signed_transport SQL suites passed. Headquarters authority_core, executive_procurement_workspace, merch_termination_authority, standing_procurement, merch_linked_replacement, and merch_termination_exposure_exceptions suites also passed.
+- Headquarters' procurement-intent/authority-hold/terminal projection currently has zero Merchandise records. Merchandise has zero procurement intents and commitments. No live authority request, grant, hold, or terminal event was created for this QA.
+- The current HQ authority policy (I02) requires an authenticated one-use grant before binding and keeps an ungranted request pending. No separate Merchandise decline/no-grant operation was added because the documented policy does not require one. A terminal release applies to an already granted but never-bound commitment.
+- The Vercel 402 returned during an attempted HQ deployment was a no-op; no deployment was created. The HQ workspace repair was database-only and already applied/tested, so no Vercel deploy was required.
