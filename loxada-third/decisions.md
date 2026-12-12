@@ -52,3 +52,6 @@ Owner directs this session to finish Merchandise then Headquarters; Anime belong
 
 ## 2026-12-12 — Bounded positive stock count correction
 P08/FR-PH03: verified recovered units can reconcile a current surplus only against a specific prior reconciled count loss of the same SKU and exact remaining original quantity/cost; administrator records actual condition and provenance, preserving original loss. No arbitrary stock gain or financial adjustment; surplus without sufficient single-source evidence remains held. [Checkpoint](implementation/count-loss-recovery.md).
+
+## 2026-12-12 — Bounded mutually agreed termination
+Initial supported P10/FR-28 path cancels remaining accepted-unit supply only with mutual exact acceptance and HQ authorization, no advance/credit/fixed fee/additional compensation; original earned obligations and history survive. Changed scope yields stale decision; no unilateral right implied. Retain original gross budget exposure conservatively until exact authorized exposure-adjustment and terminal reconciliation are implemented. Other contract changes remain open. [Evidence](implementation/supplier-termination.md).

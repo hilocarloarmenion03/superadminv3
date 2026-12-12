@@ -150,3 +150,6 @@ See [customer custody checkpoint](implementation/customer-custody-reinspection.m
 
 ## Current Merchandise checkpoint — verified count loss recovery
 See [count recovery checkpoint](implementation/count-loss-recovery.md). Same-SKU prior loss recovery at original cost and distinct warehouse facts implemented; production ready, rollback tests passed. Next authorized supplier amendments/termination, remaining buyer/fulfillment/after-sales/BI and genuine acceptance. Merchandise first, HQ dependencies only; coordinate peer owners.
+
+## Current Merchandise checkpoint — bounded supplier termination
+See [supplier termination checkpoint](implementation/supplier-termination.md). Exact mutual remaining-unit termination and necessary HQ decision dependency implemented, rollback regressions and production build passed. Next commitment adjustment/exposure reconciliation and amendments/other compensation cases, customer/fulfillment/after-sales and BI, genuine acceptance. Merchandise first; coordinate other owners' shared interfaces.
