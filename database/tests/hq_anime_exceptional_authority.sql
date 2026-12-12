@@ -65,7 +65,7 @@ begin
  perform public.hq_anime_authority_command('create_budget',jsonb_build_object('key',budget_id,'label','QA Anime termination budget',
   'amount_minor','30000','valid_from',clock_timestamp()-interval '1 day','valid_to',clock_timestamp()+interval '1 day'));
  hold_id:=public.hq_anime_authority_command('authorize_intent',jsonb_build_object('key',gen_random_uuid(),'budget_id',budget_id,
-  'id',intent_id,'version',1,'evidence_hash',repeat('c',64),'expires_at',clock_timestamp()+interval '1 hour'));
+  'id',intent_id,'version',1,'evidence_hash',repeat('c',64),'expires_at',clock_timestamp()+interval '30 minutes'));
  execute 'reset role';
  response:=loxada_link.dispatch('anime-v3-classroom','anime.authority.terminal',jsonb_build_object(
   'hold_id',hold_id,'intent_id',intent->>'intent_id','version',1,'evidence_hash',repeat('c',64),
