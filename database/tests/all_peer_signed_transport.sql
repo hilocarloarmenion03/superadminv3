@@ -36,11 +36,11 @@ begin
  if not exists(select 1 from jsonb_array_elements(status_value->'peers') p
    where p->>'peer'='manga-v3-classroom'
      and p->>'worker_enabled'='true'
-     and p->'send_capabilities' @> '["ping"]'::jsonb
-     and jsonb_array_length(p->'send_capabilities')=1) then
-  raise exception 'Manga must remain truthfully ping-only';
+     and p->'send_capabilities' @> '["manga.authority.intent","manga.authority.terminal"]'::jsonb
+     and p->'receive_capabilities' @> '["manga.authority.grant","manga.authority.no_grant"]'::jsonb) then
+  raise exception 'Manga HQ authority capabilities missing';
  end if;
  execute 'reset role';
 end $$;
-select 'HQ all-peer worker and Anime authority configuration regression passed' as result;
+select 'HQ all-peer worker and Anime/Manga authority configuration regression passed' as result;
 rollback;
