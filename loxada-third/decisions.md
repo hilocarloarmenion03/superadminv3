@@ -55,3 +55,6 @@ P08/FR-PH03: verified recovered units can reconcile a current surplus only again
 
 ## 2026-12-12 — Bounded mutually agreed termination
 Initial supported P10/FR-28 path cancels remaining accepted-unit supply only with mutual exact acceptance and HQ authorization, no advance/credit/fixed fee/additional compensation; original earned obligations and history survive. Changed scope yields stale decision; no unilateral right implied. Retain original gross budget exposure conservatively until exact authorized exposure-adjustment and terminal reconciliation are implemented. Other contract changes remain open. [Evidence](implementation/supplier-termination.md).
+
+## 2026-12-12 — Exact terminated commitment exposure release
+Supersedes previous conservative exposure retention only for verified bounded Merchandise termination. Separate immutable release evidence; original hold unchanged; surviving gross remains consumed; manual and standing reservation share locked net exposure. No release on approval, timeout, stale/declined or uncertain outcome. No new financial effect or commercial term. [Evidence](implementation/termination-exposure-reconciliation.md).

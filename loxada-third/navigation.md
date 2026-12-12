@@ -153,3 +153,6 @@ See [count recovery checkpoint](implementation/count-loss-recovery.md). Same-SKU
 
 ## Current Merchandise checkpoint — bounded supplier termination
 See [supplier termination checkpoint](implementation/supplier-termination.md). Exact mutual remaining-unit termination and necessary HQ decision dependency implemented, rollback regressions and production build passed. Next commitment adjustment/exposure reconciliation and amendments/other compensation cases, customer/fulfillment/after-sales and BI, genuine acceptance. Merchandise first; coordinate other owners' shared interfaces.
+
+## Current Merchandise checkpoint — termination exposure reconciliation
+See [termination exposure checkpoint](implementation/termination-exposure-reconciliation.md). Bounded authorized termination releases exact unused exposure after verified outcome; original authority retained. Next contract amendments/other compensation cases, customer/fulfillment/after-sales, BI and genuine acceptance. Merchandise first; other owners separate.
