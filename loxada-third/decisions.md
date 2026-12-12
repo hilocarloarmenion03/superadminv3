@@ -61,3 +61,6 @@ Supersedes previous conservative exposure retention only for verified bounded Me
 
 ## 2026-12-12 — Linked replacement agreement
 Initial prospective amendment path is a separately negotiated and authorized replacement after effective bounded termination, same supplier/SKU, explicit predecessor lineage and reconciled original exposure before new authority. No atomic in-place amendment or guarantee of replacement; original termination and earned obligations survive. No automatic standing authority, one active replacement authorization per predecessor. [Evidence](implementation/linked-supplier-replacement.md).
+
+## 2026-12-12 — Reviewed merchandise variant readiness
+FR-ME05/06, FR-16/17 and DA10: require current reviewed specs; explicit sized variant requires actual reviewed measurements before offering. Incomplete correction holds future sales without altering historic obligations. Size comparison uses exact reviewed records, no invented values. Guest browsing remains gated by approved classroom boundary; do not grant anonymous fictional commerce access. [Checkpoint](implementation/catalog-readiness.md).

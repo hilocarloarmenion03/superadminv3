@@ -168,3 +168,6 @@ See [buyer variant checkpoint](implementation/buyer-variant-detail.md). Exact co
 
 ## Current Merchandise checkpoint — buyer order history and receipts
 See [order history checkpoint](implementation/buyer-order-history-receipts.md). Accepted metadata snapshot and confirmed classroom receipt, scoped cursor history and detail implemented; rollback verification passed. Latest frontend deployment and genuine acceptance pending. Next catalog readiness/public discovery, fulfillment/after-sales, compensation exceptions, BI and integrated acceptance. Merchandise first.
+
+## Current Merchandise checkpoint — catalog readiness
+See [catalog readiness checkpoint](implementation/catalog-readiness.md). Reviewed specs and applicable measurement gate and size comparison implemented for authenticated buyers, rollback evidence passed. Guest discovery, latest frontend and full earlier fixture/acceptance verification remain open. Next fulfillment/after-sales, compensation exceptions, BI and integrated acceptance. Merchandise first.
