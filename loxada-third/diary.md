@@ -447,3 +447,5 @@ All four V3 projects use main → production for future updates; use stable prod
 - Restored a single combined HQ dispatch/result path for Merchandise, Anime and Manga. Shared budget exposure includes all three departments and Anime partial termination release.
 - Verified rollback suites: HQ all-peer transport, Anime acquisition authority, Manga publisher authority, Anime refund and termination authority, HQ core authority; Anime HQ exceptional capability, refund, contract termination and acquisition suites.
 - Actual signed pings accepted HQ→Manga/Anime/Merchandise and Anime→HQ. No commercial fixtures persisted. Deployment remains pending because of the existing Vercel rate limit.
+
+- Additional live transport verification: Merchandise→HQ signed ping accepted on 2026-12-12 03:34 UTC and is present in HQ's receipt ledger. Anime→HQ was already accepted. Manga's HQ→Manga signed receipt is present; Manga→HQ is initiated by its manual department-side `syncPeer` workflow rather than a scheduled worker.
