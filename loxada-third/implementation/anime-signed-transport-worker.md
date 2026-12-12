@@ -1,25 +1,25 @@
 # Anime signed transport worker
 2026-12-12 | Core circulation | I02/I04/I06/P10
 
-## Gap found from live audit
-Anime had a signed envelope, peer-key tables and typed acquisition handlers but lacked an outbound HTTPS worker and scheduler. HQ's existing worker remained scoped to Merchandise. A separate Anime migration has since activated the exact Anime authority peer allowlists in both directions.
+## Live implementation
+- Anime main commits: 697e6c6 (outbound worker), 9c1f6cc (transaction-control correction), e6af1b9 (search-path/transaction-control clarification), 3dabf09 (rollback worker regression).
+- Anime migrations: 20261212030400 worker, 20261212030500 procedure search-path attempt, 20261212030600 reset procedure SET clause. The worker pins search_path with pg_catalog.set_config as its first statement because PostgreSQL forbids COMMIT in a procedure that carries a SET clause.
+- HQ main implemented all-peer worker support in 20261212034000_hq_all_peer_signed_transport.sql; HQ worker configuration is enabled for Anime, Manga and Merchandise, preserving department peer identities.
+- Anime and HQ peer keys are enabled with the exact Anime authority allowlists. Anime worker configuration is enabled using the HQ publishable API key only (no service-role or secret key).
+- Anime cron runs every minute. After correcting the transaction-control issue, the worker completed an actual signed HTTPS Anime→HQ ping: Anime outbox job done/accepted, HQ receipt accepted, worker_attempt outcome done.
+- HQ all-peer cron completed an actual signed HTTPS HQ→Anime ping: HQ outbox job done/accepted, Anime receipt accepted, worker_attempt outcome done.
+- Both cron schedules are active and recent calls succeeded. No actual acquisition, grant, terminal, refund or settlement business message has been sent.
 
-## Implemented in Anime
-- Commit 697e6c6 adds a private pgsql-http client schema, pg_cron scheduler, private worker configuration/attempt tables, peer-scoped packet preparation and outbound worker procedure.
-- Commit 9c1f6cc pins the worker procedure search_path after the security advisor identified a mutable-path warning.
-- Migration 20261212034000_anime_activate_hq_authority_peer is now on main and applied: Anime send allows anime.authority.intent, anime.authority.terminal and anime.authority.cancel; Anime receive allows anime.authority.grant and anime.authority.no_grant. HQ peer keys are active in the reciprocal direction.
-- The one-minute Anime cron schedule is active and its first recorded run succeeded. The worker has no enabled peer configuration, zero attempts and zero non-ping jobs. It therefore exits safely without sending requests.
-- No service-role key, budget, supplier request, payment, grant or real commercial action was created. The worker uses only the existing publishable-key boundary and signed envelope.
-- HQ's current scheduled worker remains Merchandise-targeted. HQ issue #1 remains open; a reciprocal Anime-targeted HQ worker/configuration is still required before grant and terminal responses can be delivered automatically.
+## Verification evidence
+- Rollback-only packet-preparation test passes and is tracked at database/tests/anime_transport_worker.sql.
+- Live database verified HTTP 1.6 and pg_cron 1.6.4, private HTTP schema, exact enabled peer keys/capabilities, enabled worker configuration, signed ping receipts in both directions, and successful cron execution.
+- A first Anime worker cron attempt failed because the procedure carried a SET search_path clause while using COMMIT. The clause was removed; the procedure sets its path as its first statement instead. A subsequent scheduled execution completed successfully and both signed pings were accepted.
+- The Supabase advisor still flags the procedure's mutable search_path because it does not understand the first-statement set_config pattern; the procedure is private, cron-only, fully schema-qualified, and documents this transaction-control constraint.
+- No persistent business test records, supplier intents, approvals, budget holds, grants, subscription payments, refunds or payouts were created.
 
-## Verification
-- Rollback-only packet-preparation regression passed exact classroom sender/audience, operation, HMAC shape, durable attempt and lease transition.
-- Live DB verified http 1.6, pg_cron 1.6.4, private HTTP schema ACL, one active cron schedule, pinned procedure search_path, zero enabled worker configs, zero worker attempts and zero non-ping jobs.
-- Cron history records a successful CALL with no external request because configuration is disabled.
-- Current Vercel production latest observed READY commit 1ad564d. Worker changes are database/migration-only; deployment of commits 697e6c6 and 9c1f6cc has not been observed and no frontend change is included in them.
-
-## Remaining acceptance
-1. HQ adds its Anime-targeted outbound worker and private publishable-key configuration, preserving the Merchandise worker.
-2. Complete a signed HTTPS acquisition intent → HQ receipt → Executive budget decision → signed grant/no-grant → Anime binding/never-bound → HQ terminal round-trip.
-3. Run real concurrent exposure and lost-ACK/retry acceptance, then complete authenticated browser and real media bytes acceptance.
-4. Resolve HQ exceptional refund/reviewer and termination dependencies. Do not fabricate an independent reviewer, commercial budget, subscription price, rights evidence or supplier terms.
+## Remaining business acceptance
+1. Use an actual negotiated Anime supplier quotation, verified rights evidence and a real HQ-approved budget to execute one signed acquisition intent → HQ receipt → Executive decision/grant → Anime bind → HQ terminal acknowledgment. Do not fabricate the underlying commercial data.
+2. Complete concurrent budget exposure, late grant, cancellation/no-grant, lost-ACK and retry acceptance.
+3. Complete real media-byte/container/codec inspection and authenticated supplier/subscriber browser acceptance.
+4. Finish HQ-integrated Anime refund, termination and independent-review workflows. Anime currently has one active Administrator; do not invent a second reviewer.
+5. Configure actual subscription terms/payment provider and supplier settlement only with owner-approved prices, terms and provider evidence.
