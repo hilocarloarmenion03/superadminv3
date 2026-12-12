@@ -12,7 +12,13 @@ const names:Record<string,string>={
  "authority.intent":"Merchandise authorization request","authority.grant":"Merchandise authorization delivery","authority.terminal":"Merchandise authorization outcome",
  "anime.authority.intent":"Anime acquisition request","anime.authority.grant":"Anime acquisition authorization",
  "anime.authority.terminal":"Anime acquisition outcome","anime.authority.cancel":"Anime cancellation",
- "anime.authority.no_grant":"Anime decline / no-grant decision",
+ "anime.authority.no_grant":"Anime acquisition decline / no-grant",
+ "anime.refund.request":"Anime refund request","anime.refund.delegation":"Anime reviewer delegation",
+ "anime.refund.grant":"Anime refund grant","anime.refund.no_grant":"Anime refund decline",
+ "anime.refund.terminal":"Anime refund outcome","anime.termination.request":"Anime termination request",
+ "anime.termination.decision":"Anime termination decision",
+ "manga.authority.intent":"Manga Publisher acquisition request","manga.authority.grant":"Manga Publisher acquisition grant",
+ "manga.authority.no_grant":"Manga Publisher no-grant","manga.authority.terminal":"Manga Publisher commitment outcome",
  "refund.request":"Refund review request","refund.grant":"Refund authorization",
  "refund.terminal":"Refund outcome","analytics.query":"Scoped analytics request"
 };
@@ -32,7 +38,7 @@ export default async function Connections(){
  <p className="font-medium">{peerNames[p.peer as keyof typeof peerNames]??"Unknown system"}</p>
  <p className="text-xs text-neutral-600">HQ → system: {capabilitySummary(p.send_capabilities)}</p>
  <p className="text-xs text-neutral-600">System → HQ: {capabilitySummary(p.receive_capabilities)}</p>
- <p className="text-xs text-neutral-600">Scheduled worker: {p.worker_enabled?"enabled":"not configured"} · Last check: {p.last_ping_state??"not checked"}{p.last_ping_status?" ("+p.last_ping_status+")":""}</p>
+ <p className="text-xs text-neutral-600">HQ scheduled sender: {p.worker_enabled?"enabled":"not configured"} · Last check: {p.last_ping_state??"not checked"}{p.last_ping_status?" ("+p.last_ping_status+")":""}</p>
  </div><ConnectionForm peer={p.peer}/>
  </div>)}
  <ConnectionForm/>
