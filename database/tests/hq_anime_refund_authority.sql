@@ -22,8 +22,8 @@ begin
  if public.hq_anime_exceptional_command('authorize_refund',jsonb_build_object('key',grant_id,'id',proposal,'evidence_hash',repeat('a',64),
   'amount_minor','11999','expires_at',clock_timestamp()+interval '1 hour','reason','Exact-scope rollback approval'))<>proposal then raise exception 'Refund authorization failed';end if;
  execute 'reset role';
- select * into strict j from loxa_link.job where peer='anime-v3-classroom' and operation='anime.refund.grant' and effect_key=grant_id::text;
- perform loxa_link.on_result(j,jsonb_build_object('status','accepted','authority_id',grant_id));
+ select * into strict j from loxada_link.job where peer='anime-v3-classroom' and operation='anime.refund.grant' and effect_key=grant_id::text;
+ perform loxada_link.on_result(j,jsonb_build_object('status','accepted','authority_id',grant_id));
  response:=loxada_link.dispatch('anime-v3-classroom','anime.refund.terminal',jsonb_build_object('authority_id',grant_id,'proposal_id',proposal,
   'evidence_hash',repeat('a',64),'amount_minor','11999','currency','PHP','disposition','consumed','operation_id',gen_random_uuid()));
  if response->>'status'<>'accepted' or response->>'disposition'<>'consumed' then raise exception 'Refund terminal mismatch';end if;
